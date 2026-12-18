@@ -1,8 +1,6 @@
 name: Deploy AWE PWA to GitHub Pages
 
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -25,6 +23,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Prepare site
         run: |
+          cat awe-package.part* > awe-package.zip.b64
           base64 --decode awe-package.zip.b64 > awe-package.zip
           mkdir -p public
           unzip -q awe-package.zip -d unpacked

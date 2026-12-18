@@ -32,6 +32,7 @@ jobs:
           cp -R unpacked/awe-prototype-v0-5-8-pwa/. public/
           cp index.html public/index.html
           cp app.js public/app.js
+          cp styles.css public/styles.css
           cp pwa.js public/pwa.js
           cp service-worker.js public/service-worker.js
       - uses: actions/configure-pages@v5

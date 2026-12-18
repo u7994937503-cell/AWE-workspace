@@ -44,7 +44,21 @@ function renderActions(){
  if(!actions.length) actions.push('<p class="muted">No immediate action is suggested. All plan steps are represented and there are no open or blocked tasks.</p>');
  host.innerHTML=`<div class="action-summary"><span>${tasks.length} task(s)</span><span>${open.length} open</span><span>${blocked.length} blocked</span><span>${highOpen.length} high priority</span></div>${actions.join('')}<p class="small">Actions change only this local workspace. No task or source is deleted. Task status changes are reversible.</p>`;
  const convert=document.querySelector('[data-action-convert]'); if(convert)convert.addEventListener('click',()=>{if(confirm('Add the missing project plan steps as tasks? Existing matching tasks will be kept.'))addPlanStepsAsTasks();});
- const start=document.querySelector('[data-action-start-next]'); if(start)start.onclick=(event)=>{event.preventDefault();event.stopPropagation();const ranked=open.slice().sort((a,b)=>priorityRank(a.priority)-priorityRank(b.priority));const target=ranked[0];if(!target){$('workflowStatus').textContent='No open task was found for this project.';return;}try{updateTaskStatus(target.id);}catch(error){$('workflowStatus').textContent='The task could not be updated: '+String(error&&error.message||error);}};
+ if(!host.dataset.startNextHandlerBound){
+  host.dataset.startNextHandlerBound='true';
+  host.addEventListener('click',event=>{
+   const button=event.target.closest('[data-action-start-next]');
+   if(!button)return;
+   event.preventDefault();
+   const currentProject=workspace.projects.find(x=>x.id===activeProjectId);
+   if(!currentProject){$('workflowStatus').textContent='Select a project before starting a task.';return;}
+   const candidates=workspace.tasks.filter(t=>t.projectId===currentProject.id&&(t.status||'open')==='open');
+   candidates.sort((a,b)=>priorityRank(a.priority)-priorityRank(b.priority));
+   const target=candidates[0];
+   if(!target){$('workflowStatus').textContent='No open task was found for this project.';render();return;}
+   try{updateTaskStatus(target.id);}catch(error){$('workflowStatus').textContent='The task could not be updated: '+String(error&&error.message||error);}
+  });
+ }
  const blockedBtn=document.querySelector('[data-action-focus-blocked]');if(blockedBtn)blockedBtn.addEventListener('click',()=>{const node=Array.from(document.querySelectorAll('[data-task-block]')).find(el=>el.dataset.taskBlock===blocked[0].id);if(node)node.scrollIntoView({behavior:'smooth',block:'center'});});
 }
 function priorityRank(v){return v==='high'?0:v==='low'?2:1;}

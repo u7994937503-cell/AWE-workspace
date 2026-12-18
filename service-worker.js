@@ -1,6 +1,5 @@
-const CACHE_NAME = "awe-pwa-059-shell-v6";
+const CACHE_NAME = "awe-pwa-059-shell-v7";
 const APP_SHELL = [
-  "./",
   "./index.html",
   "./styles.css",
   "./app.js",
@@ -12,7 +11,7 @@ const APP_SHELL = [
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL))
+      .then(cache => Promise.all(APP_SHELL.map(path => cache.add(path).catch(() => null))))
       .then(() => self.skipWaiting())
   );
 });
@@ -34,17 +33,30 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  event.respondWith(
-    caches.match(request).then(cached => {
-      if (cached) return cached;
-      return fetch(request).then(response => {
-        if (response && response.ok &&
-            ["document", "script", "style", "image", "manifest"].includes(request.destination)) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+  const refreshFirst = request.mode === "navigate" ||
+    ["script", "style", "manifest"].includes(request.destination);
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    if (refreshFirst) {
+      try {
+        const response = await fetch(request, { cache: "no-cache" });
+        if (response && response.ok) {
+          await cache.put(request, response.clone());
+          return response;
         }
-        return response;
-      }).catch(() => caches.match("./index.html"));
-    })
-  );
+      } catch (_) {}
+      return (await cache.match(request)) || (await cache.match("./index.html"));
+    }
+
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    try {
+      const response = await fetch(request);
+      if (response && response.ok) await cache.put(request, response.clone());
+      return response;
+    } catch (_) {
+      return (await cache.match("./index.html"));
+    }
+  })());
 });

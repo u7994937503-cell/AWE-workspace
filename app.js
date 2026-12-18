@@ -235,13 +235,14 @@ function handleBriefSourceSubmit(event){
  const valid=selected.filter(id=>workspace.sources.some(s=>s.id===id&&s.projectId===project.id&&s.type==='document'));
  if(valid.length!==selected.length){$('workflowStatus').textContent='One or more selected sources are not valid project documents. No links were changed.';renderBriefSources();return;}
  const previous=Array.isArray(project.brief.sourceIds)?project.brief.sourceIds.slice():[];
+ const previousSupport=project.brief.sourceSupport?JSON.parse(JSON.stringify(project.brief.sourceSupport)):null;
  const removed=previous.filter(id=>!valid.includes(id));
  if(removed.length&&!confirm('Remove '+removed.length+' document link(s) from this brief? The documents themselves will remain in Sources.')){renderBriefSources();return;}
  project.brief.sourceIds=valid;
  if(project.brief.sourceSupport&&typeof project.brief.sourceSupport==='object'){for(const id of Object.keys(project.brief.sourceSupport))if(!valid.includes(id))delete project.brief.sourceSupport[id];}
  const now=new Date().toISOString();
  workspace.events.push({id:'event-'+Date.now(),projectId:project.id,type:'brief-sources-updated',createdAt:now,summary:'Brief source links updated: '+valid.length+' document(s) linked; '+removed.length+' link(s) removed.'});
- try{save();}catch(error){project.brief.sourceIds=previous;workspace.events.pop();$('workflowStatus').textContent='Source links were not saved: '+String(error&&error.message||error);renderBriefSources();return;}
+ try{save();}catch(error){project.brief.sourceIds=previous;if(previousSupport===null)delete project.brief.sourceSupport;else project.brief.sourceSupport=previousSupport;workspace.events.pop();$('workflowStatus').textContent='Source links were not saved: '+String(error&&error.message||error);renderBriefSources();return;}
  $('workflowStatus').textContent='Brief source links saved: '+valid.length+' document(s) linked. Documents remain unchanged.';
  render();
 }

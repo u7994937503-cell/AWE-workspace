@@ -22,3 +22,8 @@ A lightweight, local-first continuation of AWE 1.4.0.
 - Workspace data remains in browser local storage; export backups regularly.
 - PWA installation and offline caching require HTTPS.
 - This repository contains application code only, not the user's workspace backup.
+
+
+### 1.5.1
+
+Legacy evidence actions now display a clear note explaining that lifecycle history is recorded only from AWE 1.5.0 onward; earlier activity is not reconstructed. Existing workspace data and mappings remain unchanged.

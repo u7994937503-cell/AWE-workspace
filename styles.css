@@ -47,3 +47,9 @@
 .brief-source-option .small{overflow-wrap:anywhere}
 .brief-link-warning{padding:8px;border-radius:7px;background:#fbf5ed}
 @media(max-width:520px){.brief-linked-item{align-items:flex-start;flex-direction:column}.brief-linked-item .button{width:100%}}
+.brief-evidence-form{display:grid;gap:10px;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.brief-evidence-form h3{margin:0 0 2px}
+.brief-evidence-card{display:grid;gap:7px;min-width:0;margin:0;padding:10px;border:1px solid var(--line);border-radius:8px}
+.brief-evidence-card legend{padding:0 5px;font:600 12px Arial,sans-serif;color:var(--green);overflow-wrap:anywhere}
+.brief-evidence-option{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.4}
+.brief-evidence-option input{margin:2px 0 0;accent-color:var(--green);flex:0 0 auto}

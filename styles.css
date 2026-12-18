@@ -67,3 +67,5 @@
 .evidence-coverage-sources{display:flex;gap:7px;flex-wrap:wrap}
 .evidence-coverage-sources .button{font-size:11px}
 .evidence-gap-action{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;background:#faf8f2}.evidence-gap-create{margin-top:5px;font-size:12px}
+
+.evidence-lifecycle{display:grid;gap:5px;margin:6px 0 2px;padding:8px 10px;border-left:2px solid var(--green);background:#faf8f2}.evidence-lifecycle>strong{color:var(--green)}.evidence-lifecycle-entry{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.evidence-lifecycle-entry time{color:var(--muted);font-size:10px;white-space:nowrap}

@@ -99,7 +99,7 @@ function renderIntelligence(){
 function renderSources(){
  const project=workspace.projects.find(x=>x.id===activeProjectId);
  $('sourceProjectHint').textContent=project?'Adding sources to '+project.name+'. New material stays on this device.':'Select a project before adding a document or note.';
- [$('documentForm'),$('noteForm'),$('sourceSearch'),$('clearSourceSearch')].forEach(form=>{if(form)form.disabled=!project;});
+ [$('documentForm'),$('noteForm')].forEach(form=>form.querySelectorAll('input,textarea,button').forEach(control=>{control.disabled=!project;}));$('sourceSearch').disabled=!project;$('clearSourceSearch').disabled=!project;
  const own=project?workspace.sources.filter(s=>s.projectId===project.id):[];
  const query=String($('sourceSearch').value||'').trim().toLowerCase();
  const matches=own.filter(s=>!query||[s.title,s.filename,sourceText(s),s.type==='document'?'document evidence':'manual note context'].join(' ').toLowerCase().includes(query));

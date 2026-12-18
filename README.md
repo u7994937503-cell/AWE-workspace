@@ -1,23 +1,26 @@
-# AWE Prototype 0.9.0 — Source Integrity
+# AWE Prototype 1.0.0 — Brief Source Linking
 
-A lightweight, local-first continuation of AWE 0.8.0.
+A lightweight, local-first continuation of AWE 0.9.0.
 
 ## What's new
-- Added a workspace-wide, read-only Source Integrity check.
-- Checks project and source IDs, project ownership, brief source links, workflow document citations, citation line/excerpt accuracy, manual-note context snapshots, task project links and activity project links.
-- Separately reports sources that are not yet linked to a brief or saved workflow result. These are informational, not errors.
-- The check runs only when requested and does not edit, delete, repair or reassign any records.
+- Added Brief Source Linking for each selected project.
+- Link existing document sources to the project brief using the existing `brief.sourceIds` field.
+- Show the documents currently supporting the brief and open each one in the read-only Source Viewer.
+- Remove a brief association with confirmation; the original document remains in Sources.
+- Only documents belonging to the selected project can be linked. Manual notes remain context, not document evidence.
+- Record link changes in the local activity history.
+- Existing Source Integrity checks validate brief source references.
 
 ## Preserved
 - Same local storage key: `awe-workspace-v054`.
 - Same version-1 JSON workspace schema and import validation.
+- No migration or re-import required; existing `brief.sourceIds` values remain intact.
 - Existing projects, briefs, documents, manual notes, citations, results, events and tasks.
-- Existing Source Capture, Viewer, Search and References.
-- Existing task lifecycle, priorities, blockers, Project Actions, Dashboard and Project Intelligence.
-- Existing backups remain compatible; no re-import is required.
+- Existing Source Capture, Viewer, Search, References, Integrity, task lifecycle, Dashboard and Project Intelligence.
+- Unlinking never deletes a source document.
 
 ## Privacy and hosting
-- Integrity checks run locally in the browser.
+- All source-link management runs locally in the browser.
 - No remote scripts, fonts, APIs, analytics, telemetry or paid services.
 - Workspace data remains in browser local storage; export backups regularly.
 - PWA installation and offline caching require HTTPS.

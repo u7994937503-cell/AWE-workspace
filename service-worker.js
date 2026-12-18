@@ -1,4 +1,4 @@
-const CACHE_NAME = "awe-pwa-120-shell-v15";
+const CACHE_NAME = "awe-pwa-130-shell-v16";
 const APP_SHELL = [
   "./index.html",
   "./styles.css",

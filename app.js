@@ -101,7 +101,15 @@ function renderSources(){
  $('sourceProjectHint').textContent=project?'Adding sources to '+project.name+'. New material stays on this device.':'Select a project before adding a document or note.';
  [$('documentForm'),$('noteForm')].forEach(form=>form.querySelectorAll('input,textarea,button').forEach(control=>{control.disabled=!project;}));
  const own=project?workspace.sources.filter(s=>s.projectId===project.id):[];
- $('sources').innerHTML=own.length?own.map(s=>'<div class="source-entry"><div><strong>'+esc(s.title||s.filename||'Untitled')+'</strong><span class="tag">'+(s.type==='document'?'Document · evidence':'Manual note · context')+'</span></div><div class="small">'+esc(s.filename||'Written in AWE')+' · '+new Blob([sourceText(s)]).size.toLocaleString()+' bytes</div></div>').join(''):'<p class="muted">'+(project?'No sources for this project yet. Add a document or manual note above.':'Select a project to view its sources.')+'</p>';
+ $('sources').innerHTML=own.length?own.map((s,index)=>{
+  const title=esc(s.title||s.filename||'Untitled');
+  const kind=s.type==='document'?'Document · evidence':'Manual note · context';
+  const file=esc(s.filename||'Written in AWE');
+  const size=new Blob([sourceText(s)]).size.toLocaleString();
+  const content=esc(sourceText(s));
+  const label=s.type==='document'?'Open document':'Open note';
+  return '<article class="source-entry"><div><strong>'+title+'</strong><span class="tag">'+kind+'</span></div><div class="small">'+file+' · '+size+' bytes</div><details class="source-view"><summary>'+label+'</summary><pre class="source-content">'+content+'</pre></details></article>';
+ }).join(''):'<p class="muted">'+(project?'No sources for this project yet. Add a document or manual note above.':'Select a project to view its sources.')+'</p>';
 }
 function readTextFile(file){
  return new Promise((resolve,reject)=>{

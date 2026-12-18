@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183d32">
+<meta name="description" content="AWE — a local-first workspace for projects, sources and tasks.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/awe-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/awe-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>AWE — AI Working Environment</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="eyebrow">AWE · LOCAL WORKSPACE</div><div class="headrow"><div><h1>AI Working Environment</h1><p>Projects, sources and tasks — kept on this device.</p></div><div class="head-tools"><button id="installBtn" class="button install-button" hidden>Install AWE</button><span class="version">Prototype 0.5.8 · PWA</span></div></div></header>
+<main>
+<section class="panel recovery"><h2>Workspace recovery</h2><p>Import validates the complete file before replacing the current workspace. Documents and manual notes remain separate; workflow results are generated locally.</p><div class="actions"><label class="button primary" for="importFile">Choose backup JSON</label><input id="importFile" type="file" accept=".json,application/json" hidden><button id="exportBtn" class="button">Export workspace</button></div><div id="status" class="status" role="status" aria-live="polite">Ready. Import a workspace backup if this browser has no saved AWE data.</div></section>
+<div class="columns"><section class="panel"><h2>Projects</h2><div id="projects" class="stack"></div></section><section class="panel"><h2>Sources</h2><div id="sources" class="stack"></div></section></div>
+<section class="panel dashboard"><div class="sectionhead"><div><h2>Project Dashboard</h2><p>Workspace overview · updated from locally saved project data.</p></div><span class="small" id="dashboardUpdated">Live workspace summary</span></div><div id="dashboardStats" class="dashboard-stats"></div><div class="dashboard-grid"><div><h3>Project progress</h3><div id="dashboardProjects" class="stack"></div></div><div><h3>Recent activity</h3><div id="dashboardActivity" class="stack"></div></div></div></section>
+<section class="panel actions-panel"><div class="sectionhead"><div><h2>Project Actions</h2><p>Turn project signals into deliberate, reversible next steps.</p></div><span class="tag">Local actions</span></div><div id="projectActions" class="stack"><p class="muted">Select a project to see available actions.</p></div></section>
+<section class="panel intelligence"><div class="sectionhead"><div><h2>Project Intelligence</h2><p>Rule-based project health check using only information already saved in this workspace.</p></div><span class="tag">Local analysis · not AI</span></div><div id="projectIntelligence" class="stack"><p class="muted">Select a project to inspect its readiness.</p></div></section>
+<section class="panel"><div class="sectionhead"><div><h2>Project workspace</h2><p id="projectHint">Select a project to view its brief and workflow.</p></div><button id="runBtn" class="button primary" disabled>Run workflow</button></div><div id="brief" class="brief"></div><div id="workflowStatus" class="status">The workflow creates a local, deterministic review. It does not call an AI service.</div></section>
+<section class="panel"><h2>Results &amp; provenance</h2><div id="results" class="stack"><p class="muted">No results yet.</p></div></section>
+<section class="panel"><h2>Tasks</h2><p class="small">Track task progress, priority and blockers locally. Changes are saved on this device and included in workspace exports.</p><div id="tasks" class="stack"><p class="muted">No tasks yet.</p></div></section>
+<footer>Local-first prototype · No server upload · No paid services · Installable PWA when hosted over HTTPS</footer>
+</main><script src="app.js"></script><script src="pwa.js"></script>
+</body></html>

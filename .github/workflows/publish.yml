@@ -30,6 +30,8 @@ jobs:
           mkdir -p public
           unzip -q awe-package.zip -d unpacked
           cp -R unpacked/awe-prototype-v0-5-8-pwa/. public/
+          cp app.js public/app.js
+          cp service-worker.js public/service-worker.js
       - uses: actions/configure-pages@v5
         with:
           enablement: true

@@ -28,7 +28,8 @@ function runIntegrityCheck(){
  const unused=sources.filter(s=>!used.has(s.id));if(unused.length)info.push(unused.length+' source(s) are not currently linked to a brief or saved workflow result: '+unused.map(s=>s.title||s.filename||s.id).join(', ')+'. They remain available and have not been changed.');
  $('integrityReport').innerHTML='<div class="integrity-summary"><strong>'+issues.length+' issue(s) found</strong><span class="small">'+projects.length+' projects · '+sources.length+' sources · '+results.length+' results · '+tasks.length+' tasks</span></div>'+(issues.length?'<div class="integrity-issues">'+issues.map(x=>'<div class="integrity-issue">'+esc(x)+'</div>').join('')+'</div>':'<p class="integrity-clean">No broken project, source or workflow references were detected.</p>')+(info.length?'<div class="integrity-info">'+info.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'<p class="small">Every saved source is linked to at least one brief or workflow record.</p>')+'<p class="small">Read-only check. No workspace data was changed.</p>';
 }
-\nfunction renderDashboard(){
+
+function renderDashboard(){
  const projects=workspace.projects||[],tasks=workspace.tasks||[],sources=workspace.sources||[],events=workspace.events||[];
  const completed=tasks.filter(t=>t.status==='done').length;
  const inProgress=tasks.filter(t=>t.status==='in-progress').length;

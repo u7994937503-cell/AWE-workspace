@@ -217,7 +217,7 @@ function handleBriefEvidenceSubmit(event){
  const validIds=new Set(validSources.map(s=>s.id));
  const allowed=new Set(briefEvidenceFields(project.brief).map(([key])=>key));
  const next={};
- for(const source of validSources){const chosen=Array.from($('briefSources').querySelectorAll('input[name="support:'+CSS.escape(source.id)+'"]:checked')).map(input=>input.value);if(chosen.some(key=>!allowed.has(key))){$('workflowStatus').textContent='An evidence mapping refers to an unavailable brief section. Nothing was changed.';renderBriefSources();return;}if(chosen.length)next[source.id]=chosen;}
+ for(const source of validSources){const chosen=Array.from($('briefSources').querySelectorAll('input[name^="support:"]:checked')).filter(input=>input.name==='support:'+source.id).map(input=>input.value);if(chosen.some(key=>!allowed.has(key))){$('workflowStatus').textContent='An evidence mapping refers to an unavailable brief section. Nothing was changed.';renderBriefSources();return;}if(chosen.length)next[source.id]=chosen;}
  const previous=project.brief.sourceSupport||{};
  project.brief.sourceSupport=next;
  const now=new Date().toISOString();

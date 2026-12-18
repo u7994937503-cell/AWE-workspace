@@ -22,3 +22,7 @@
 .source-entry .small{display:block;margin-top:4px}
 .source-panel>.stack{margin-top:8px}
 @media(max-width:680px){.source-capture-grid{grid-template-columns:1fr}}
+
+.source-view{margin-top:9px}
+.source-view summary{display:inline-block;cursor:pointer;font:600 12px Arial,sans-serif;color:var(--green);padding:5px 0}
+.source-content{margin:7px 0 2px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#f8f6f0;color:var(--ink);font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto}

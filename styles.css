@@ -33,3 +33,17 @@
 .source-reference-button{margin-top:9px;padding:7px 10px;font-size:12px}.source-entry:target{outline:2px solid var(--green);outline-offset:3px}
 
 .integrity-panel .sectionhead{align-items:center}.integrity-summary{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 0}.integrity-issues{display:grid;gap:7px}.integrity-issue{padding:9px 11px;border:1px solid #e8d8c8;border-radius:8px;background:#fbf5ed;font:12px/1.5 Arial,sans-serif;color:#704b35}.integrity-clean{padding:10px;border:1px solid #dce8dc;border-radius:8px;background:#f2f7f1;color:#315f4c}.integrity-info{padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#f8f6f0}.integrity-info p{font:12px/1.5 Arial,sans-serif}@media(max-width:620px){.integrity-panel .sectionhead{align-items:flex-start}}
+.brief-sources-panel{margin-top:16px;padding:13px;border:1px solid var(--line);border-radius:10px;background:#faf8f2}
+.brief-sources-panel h3{font:600 14px Arial,sans-serif;color:var(--green);margin:0 0 4px}
+.brief-source-summary{display:grid;gap:4px;padding:4px 0 10px}
+.brief-linked-list{display:grid;gap:7px;margin:5px 0 12px}
+.brief-linked-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:white}
+.brief-linked-item>div,.brief-source-option>span{display:grid;gap:3px;min-width:0}
+.brief-linked-item strong,.brief-source-option strong{font:600 12px Arial,sans-serif;overflow-wrap:anywhere}
+.brief-source-form{display:grid;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.brief-source-form h3{margin:0}
+.brief-source-option{display:flex;align-items:flex-start;gap:9px;padding:9px;border:1px solid var(--line);border-radius:8px;background:white;cursor:pointer}
+.brief-source-option input{margin:2px 0 0;accent-color:var(--green);flex:0 0 auto}
+.brief-source-option .small{overflow-wrap:anywhere}
+.brief-link-warning{padding:8px;border-radius:7px;background:#fbf5ed}
+@media(max-width:520px){.brief-linked-item{align-items:flex-start;flex-direction:column}.brief-linked-item .button{width:100%}}

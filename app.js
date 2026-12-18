@@ -96,8 +96,64 @@ function renderIntelligence(){
  if(!recommendations.length) recommendations.push({level:'Good',text:'No immediate gaps were detected by these basic checks. This is a checklist, not a quality judgement.'});
  host.innerHTML=`<div class="intel-score"><div><span class="small">Project readiness checklist</span><strong>${score}%</strong></div><div class="progress-track"><div class="progress-fill" style="width:${score}%"></div></div><p class="small">${checks.filter(c=>c.ok).length} of ${checks.length} basic checks satisfied. This score measures completeness only, not project quality.</p></div><div class="intel-grid"><div><h3>Checks</h3>${checks.map(c=>`<div class="intel-check"><span class="${c.ok?'check-ok':'check-missing'}">${c.ok?'✓':'!'}</span><div><strong>${esc(c.label)}</strong><div class="small">${esc(c.detail)}</div></div></div>`).join('')}</div><div><h3>Suggested next steps</h3>${recommendations.map(r=>`<div class="intel-recommendation"><span class="tag">${esc(r.level)}</span><p>${esc(r.text)}</p></div>`).join('')}</div></div>`;
 }
+function renderSources(){
+ const project=workspace.projects.find(x=>x.id===activeProjectId);
+ $('sourceProjectHint').textContent=project?'Adding sources to '+project.name+'. New material stays on this device.':'Select a project before adding a document or note.';
+ [$('documentForm'),$('noteForm')].forEach(form=>form.querySelectorAll('input,textarea,button').forEach(control=>{control.disabled=!project;}));
+ const own=project?workspace.sources.filter(s=>s.projectId===project.id):[];
+ $('sources').innerHTML=own.length?own.map(s=>'<div class="source-entry"><div><strong>'+esc(s.title||s.filename||'Untitled')+'</strong><span class="tag">'+(s.type==='document'?'Document · evidence':'Manual note · context')+'</span></div><div class="small">'+esc(s.filename||'Written in AWE')+' · '+new Blob([sourceText(s)]).size.toLocaleString()+' bytes</div></div>').join(''):'<p class="muted">'+(project?'No sources for this project yet. Add a document or manual note above.':'Select a project to view its sources.')+'</p>';
+}
+function readTextFile(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(String(reader.result||''));
+  reader.onerror=()=>reject(new Error('The selected file could not be read.'));
+  reader.readAsText(file);
+ });
+}
+function sourceUsageBytes(){return workspace.sources.reduce((total,s)=>total+new Blob([sourceText(s)]).size,0);}
+function addSourceEvent(projectId,summary,type){
+ workspace.events.push({id:'event-'+Date.now()+'-'+workspace.events.length,projectId,type,createdAt:new Date().toISOString(),summary});
+}
+async function handleDocumentSubmit(event){
+ event.preventDefault();
+ const project=workspace.projects.find(x=>x.id===activeProjectId),file=$('sourceFile').files&&$('sourceFile').files[0];
+ if(!project||!file){$('sourceStatus').textContent='Select a project and choose a document first.';return;}
+ if(!/\.(txt|md|csv)$/i.test(file.name)){$('sourceStatus').textContent='Only .txt, .md and .csv text documents are supported.';return;}
+ if(file.size>200*1024){$('sourceStatus').textContent='This document exceeds the 200 KB per-source limit. Nothing was added.';return;}
+ try{
+  const content=await readTextFile(file);
+  if(!content.trim()){$('sourceStatus').textContent='The selected document is empty. Nothing was added.';return;}
+  if(sourceUsageBytes()+new Blob([content]).size>800*1024){$('sourceStatus').textContent='The workspace source limit is 800 KB. Nothing was added.';return;}
+  const title=$('sourceTitle').value.trim()||file.name.replace(/\.[^.]+$/,'');
+  const record={id:'source-'+Date.now()+'-'+workspace.sources.length,projectId:project.id,type:'document',title,filename:file.name,content,createdAt:new Date().toISOString()};
+  workspace.sources.push(record);
+  addSourceEvent(project.id,'Added document source: '+title+'.','document-added');
+  try{save();}catch(error){workspace.sources.pop();workspace.events.pop();throw error;}
+  $('documentForm').reset();
+  $('sourceStatus').textContent='Document added: '+title+'. It is now available to the local workflow.';
+  render();
+ }catch(error){$('sourceStatus').textContent='Document was not saved: '+String(error&&error.message||error);}
+}
+function handleNoteSubmit(event){
+ event.preventDefault();
+ const project=workspace.projects.find(x=>x.id===activeProjectId);
+ const title=$('noteTitle').value.trim(),note=$('noteContent').value.trim();
+ if(!project){$('sourceStatus').textContent='Select a project before adding a note.';return;}
+ if(!title||!note){$('sourceStatus').textContent='Enter both a note title and note text.';return;}
+ const bytes=new Blob([note]).size;
+ if(bytes>200*1024){$('sourceStatus').textContent='This note exceeds the 200 KB per-source limit. Nothing was added.';return;}
+ if(sourceUsageBytes()+bytes>800*1024){$('sourceStatus').textContent='The workspace source limit is 800 KB. Nothing was added.';return;}
+ const record={id:'source-'+Date.now()+'-'+workspace.sources.length,projectId:project.id,type:'note',title,note,createdAt:new Date().toISOString()};
+ workspace.sources.push(record);
+ addSourceEvent(project.id,'Added manual note: '+title+'.','note-added');
+ try{save();}catch(error){workspace.sources.pop();workspace.events.pop();$('sourceStatus').textContent='Note was not saved: '+String(error&&error.message||error);return;}
+ $('noteForm').reset();
+ $('sourceStatus').textContent='Manual note added: '+title+'. It will be kept as context, separate from document evidence.';
+ render();
+}
 function render(){const p=workspace.projects.find(x=>x.id===activeProjectId);$('projects').innerHTML=workspace.projects.length?workspace.projects.map(x=>`<div class="item"><strong>${esc(x.name)}</strong><div class="small">${esc(x.brief?.title||'Project brief not set')}</div><button class="button" data-project="${esc(x.id)}">${x.id===activeProjectId?'Selected':'Open project'}</button></div>`).join(''):'<p class="muted">No projects imported.</p>';
-$('sources').innerHTML=workspace.sources.length?workspace.sources.map(s=>`<div class="item"><strong>${esc(s.title||s.filename||'Untitled')}<span class="tag">${esc(s.type)}</span></strong><div class="small">${esc(s.filename||'Manual note')} · project ${esc(s.projectId)}</div></div>`).join(''):'<p class="muted">No sources.</p>';
+renderSources();
 $('projectHint').textContent=p?`${p.name} · workflow runs locally on this device.`:'Select a project to view its brief and workflow.';$('runBtn').disabled=!p;
 if(p&&p.brief){const b=p.brief;$('brief').innerHTML=`<div class="briefgrid">${[['Title',b.title],['Intended outcome',b.outcome],['Audience',b.audience],['Constraints',b.constraints],['Success criteria',b.successCriteria]].map(([k,v])=>`<div class="field"><b>${k}</b>${esc(v||'—')}</div>`).join('')}</div>`;}else $('brief').innerHTML='<p class="muted">No project brief available.</p>';
 const rs=(workspace.results||[]).filter(r=>r.projectId===activeProjectId).slice().sort((a,b)=>String(b.lastRunAt||b.createdAt||'').localeCompare(String(a.lastRunAt||a.createdAt||'')));$('results').innerHTML=rs.length?`<div class="small history-summary">${rs.length} saved workflow record(s). Repeated identical runs are consolidated.</div>`+rs.map((r,i)=>`<details class="history-entry" ${i===0?'open':''}><summary><strong>${esc(r.title||'Workflow result')}</strong><span class="small">${esc(r.lastRunAt||r.createdAt||'')} · ${Number(r.runCount||1)} run(s)</span></summary>${renderResult(r)}</details>`).join(''):'<p class="muted">No results for this project yet. Choose “Run workflow” to create one.</p>';
@@ -116,4 +172,4 @@ function runWorkflow(){const p=workspace.projects.find(x=>x.id===activeProjectId
 const noteContext=notes.map(s=>({sourceId:s.id,sourceType:'note',title:s.title||'Manual note',text:sourceText(s)}));const now=new Date().toISOString();const result={id:'result-'+Date.now(),projectId:p.id,title:'Local project review',summary:`Local review completed for ${docs.length} document source(s) and ${notes.length} manual note(s). Document excerpts are shown as traceable evidence; notes are shown separately as context only. This is a deterministic local preview, not AI-generated analysis.`,citations,noteContext,status:'Deterministic local preview · not AI-generated',createdAt:now,lastRunAt:now,runCount:1};workspace.results=workspace.results||[];const key=stableResultKey(result);const prior=workspace.results.find(r=>stableResultKey(r)===key);if(prior){prior.lastRunAt=now;prior.runCount=Number(prior.runCount||1)+1;prior.summary=result.summary;}else workspace.results.push(result);workspace.events.push({id:'event-'+Date.now(),projectId:p.id,type:'workflow-run',createdAt:now,summary:prior?'Repeated identical workflow run consolidated.':'Local deterministic workflow completed.'});save();$('workflowStatus').textContent=`Completed: ${citations.length} document citation(s), ${noteContext.length} manual note(s) kept separate. ${prior?'Identical run consolidated in history.':''} No network request was made.`;render();}
 $('importFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>2*1024*1024){$('status').textContent='Import rejected: file exceeds 2 MB. Current workspace was not changed.';return;}try{const parsed=JSON.parse(await f.text());const next=validate(parsed);workspace=next;activeProjectId=next.activeProjectId;save();$('status').textContent=`Import successful. ${next.projects.length} project(s), ${next.sources.length} source(s), ${(next.results||[]).length} result(s) restored.`;render();}catch(err){$('status').textContent=`Import rejected: ${err.message} Current workspace was not changed.`;}finally{e.target.value='';}});
 $('exportBtn').addEventListener('click',()=>{try{save();const blob=new Blob([JSON.stringify(workspace,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='awe-workspace-backup.json';a.click();URL.revokeObjectURL(url);$('status').textContent='Workspace export created.';}catch(e){$('status').textContent='Export failed: '+e.message;}});
-$('runBtn').addEventListener('click',runWorkflow);render();
+$('documentForm').addEventListener('submit',handleDocumentSubmit);$('noteForm').addEventListener('submit',handleNoteSubmit);$('runBtn').addEventListener('click',runWorkflow);render();

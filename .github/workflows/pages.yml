@@ -22,10 +22,15 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Prepare the public app shell
+        run: |
+          mkdir -p public/icons
+          cp index.html app.js pwa.js styles.css manifest.webmanifest service-worker.js public/
+          cp icons/awe-icon.svg public/icons/
       - name: Upload AWE site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: public
   deploy:
     environment:
       name: github-pages

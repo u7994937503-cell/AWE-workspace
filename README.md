@@ -1,4 +1,4 @@
-# AWE Prototype 1.5.0 — Evidence Lifecycle
+# AWE Prototype 1.5.1 — Evidence Lifecycle
 
 A lightweight, local-first continuation of AWE 1.4.0.
 

@@ -1,26 +1,25 @@
-# AWE Prototype 1.0.0 — Brief Source Linking
+# AWE Prototype 1.1.0 — Brief Evidence Mapping
 
-A lightweight, local-first continuation of AWE 0.9.0.
+A lightweight, local-first continuation of AWE 1.0.0.
 
 ## What's new
-- Added Brief Source Linking for each selected project.
-- Link existing document sources to the project brief using the existing `brief.sourceIds` field.
-- Show the documents currently supporting the brief and open each one in the read-only Source Viewer.
-- Remove a brief association with confirmation; the original document remains in Sources.
-- Only documents belonging to the selected project can be linked. Manual notes remain context, not document evidence.
-- Record link changes in the local activity history.
-- Existing Source Integrity checks validate brief source references.
+- Map each linked project document to the brief sections it supports: intended outcome, audience, constraints and success criteria.
+- Evidence mappings are explicit user choices; AWE does not claim to judge document relevance automatically.
+- Save mappings locally and record the change in project activity.
+- Removing a document link also removes its mappings, but never deletes the document.
+- Source Integrity checks evidence-map source ownership, document type, linked status and valid brief-section keys.
 
 ## Preserved
 - Same local storage key: `awe-workspace-v054`.
 - Same version-1 JSON workspace schema and import validation.
-- No migration or re-import required; existing `brief.sourceIds` values remain intact.
+- No migration or re-import required. The optional `brief.sourceSupport` field extends existing brief data without replacing it.
+- Existing `brief.sourceIds` associations remain intact.
 - Existing projects, briefs, documents, manual notes, citations, results, events and tasks.
 - Existing Source Capture, Viewer, Search, References, Integrity, task lifecycle, Dashboard and Project Intelligence.
-- Unlinking never deletes a source document.
+- Mapping or unmapping evidence never deletes a source document.
 
 ## Privacy and hosting
-- All source-link management runs locally in the browser.
+- All evidence mapping runs locally in the browser.
 - No remote scripts, fonts, APIs, analytics, telemetry or paid services.
 - Workspace data remains in browser local storage; export backups regularly.
 - PWA installation and offline caching require HTTPS.

@@ -182,3 +182,16 @@ Exercițiile de aprofundare privind reuniunile cu intersecție vidă sunt etiche
 Acest modul rămâne proiect didactic până la revizia independentă de matematică, curriculum, limbă și accesibilitate. Baremul nu trebuie afișat elevului înainte de încercare.
 
 Indexul modulului: `docs/learning/pilots/MODUL-PILOT-INTERVALE-NUMERE-REALE.md`.
+
+
+## 15. Documente curriculare și tehnice principale — versiunea română
+
+Pentru pilotul din România, documentele active de referință sunt:
+- `docs/curriculum/RO-MATEMATICA-HARTA-CURRICULARA-V-VII.md` — sinteza curriculară pentru clasele V–VII;
+- `docs/curriculum/RO-MATEMATICA-CLASA-VIII-HARTA-CURRICULARA.md` — harta curriculară pentru clasa a VIII-a;
+- `docs/curriculum/RO-MATEMATICA-EVALUARE-NATIONALA-2027-INDEX.md` — indexul programei de examen pentru sesiunea 2027;
+- `docs/curriculum/RO-MATEMATICA-COMPETENTE-SPECIFICE-V-VIII-EN-2027.md` — indexul competențelor specifice structurate pentru examen, cu limitele de completare menționate în document;
+- `docs/learning/MODEL-DE-DATE-BIBLIOTECA-CUNOASTERE-RO.md` — modelul propus al bibliotecii;
+- `docs/learning/pilots/MODUL-PILOT-INTERVALE-NUMERE-REALE.md` — primul modul didactic complet.
+
+Versiunile tehnice anterioare redactate în engleză au fost înlocuite cu note de arhivare în limba română și trimit către documentele active. Ele nu trebuie folosite ca surse curriculare sau didactice pentru pilot.

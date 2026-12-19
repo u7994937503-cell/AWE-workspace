@@ -135,7 +135,7 @@ export function rezumatContextConversatie(context) {
       limba: context.limba,
       exercitiu_activ: context.exercitiu_activ ? { ...context.exercitiu_activ } : null,
       pas_curent: context.pas_curent,
-      element_selectat: context.selectie?.identificator || null,
+      element_selectat: context.selectie?.identificator || context.element_selectat || null,
       subiect_activ: context.subiect_activ ? { ...context.subiect_activ } : null,
       subiecte_suspendate: context.subiecte_suspendate.map(x => ({ ...x })),
       ultima_intentie: context.ultima_intentie

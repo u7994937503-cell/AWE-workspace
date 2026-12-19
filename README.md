@@ -1,4 +1,4 @@
-# AWE 10.1.0 — Guided Workspace
+# AWE 10.2.0 — Learning Mode
 
 A lightweight, local-first project workspace with a simpler guided entry point, contextual section help and an optional Advanced view.
 
@@ -9,12 +9,14 @@ A lightweight, local-first project workspace with a simpler guided entry point, 
 - Collapsible, plain-language help is now available inside every main workspace area, including advanced operations, automation, intelligence, integrity, delivery and release management.
 - Basic terms are explained in the guide.
 - Advanced view reveals the full workspace.
+- Learning Mode provides seven practical lessons that open the relevant workspace areas and let users track completion locally.
+- Learning progress is stored in the existing version 1 workspace data and travels with JSON backups.
 
 ## Truthful capability boundaries
 - The guide and contextual help work locally and offline; they are not connected AI agents.
 - Project Intelligence and Workspace Intelligence are deterministic, rule-based local checks.
 - AI Handoff prepares information for a third-party AI tool selected and operated by the user. AWE does not connect to that provider or send information automatically.
-- A child-oriented learning mode and conversational AI agents are future development, not current features.
+- The current Learning Mode is a general practical introduction; age-specific modes and conversational AI agents remain future development.
 
 ## Preserved and compatible
 - Existing local storage key remains `awe-workspace-v054`.

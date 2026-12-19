@@ -53,7 +53,7 @@ A = [−1, 3], B = [2, 6[
 
 **Raționament:** 2 și 3 sunt incluse în ambele intervale. Pentru reuniune, −1 este inclus, iar 6 este exclus.
 
-### Exercițiul 6
+### Exercițiul 6 — Aprofundare
 C = [0, 2], D = ]2, 5]
 
 - a) Nu au niciun număr comun.
@@ -63,7 +63,7 @@ C = [0, 2], D = ]2, 5]
 
 **Atenție didactică:** Acest exercițiu testează diferența dintre intersecție vidă și reuniune continuă. Elevul poate presupune greșit că dacă intersecția este vidă, reuniunea trebuie să aibă un gol. Folosește axa pentru a arăta că 2 este inclus în C și că D conține toate valorile strict mai mari decât 2 până la 5.
 
-### Exercițiul 7
+### Exercițiul 7 — Aprofundare
 E = ]−4, 1[, F = [1, 5]
 
 - a) E ∩ F = ∅
@@ -77,7 +77,7 @@ G = [−5, 2], H = ]−1, 4[
 - b) G ∪ H = [−5, 4[
 - c) −5 este inclus, iar 4 este exclus. În intersecție, −1 este exclus, iar 2 este inclus.
 
-### Exercițiul 9
+### Exercițiul 9 — Aprofundare
 Nu este corect.
 
 Reuniunea este:
@@ -86,7 +86,7 @@ Reuniunea este:
 
 Numerele strict mai mari decât 2 și strict mai mici decât 4 nu aparțin niciunuia dintre intervale. Scrierea [1, 6] ar include în mod greșit toate aceste numere.
 
-### Exercițiul 10
+### Exercițiul 10 — Aprofundare
 Exemple posibile:
 
 - a) A = [0, 1], B = [3, 4]. Intersecția este vidă, iar reuniunea este [0, 1] ∪ [3, 4].

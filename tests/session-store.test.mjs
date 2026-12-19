@@ -15,7 +15,7 @@ const context = () => creeazaContextConversatie({
   pas_curent: 2,
   element_selectat: "right-bracket"
 });
-\ntest("sesiune 01 — creează token opac și păstrează numai contextul minim", async () => {
+test("sesiune 01 — creează token opac și păstrează numai contextul minim", async () => {
   const store = creeazaStocMemoriePentruTeste();
   const api = creeazaManagerSesiuni({
     store, now: () => 1_000_000, ttlMs: 120_000,

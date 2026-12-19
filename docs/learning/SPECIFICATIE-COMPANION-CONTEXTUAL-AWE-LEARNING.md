@@ -1,0 +1,143 @@
+# Specificație de produs — Companionul contextual AWE Learning
+
+**Stare:** propunere de produs aprobată ca direcție; încă neimplementată  
+**Domeniu:** AWE Learning pentru programa școlară din România  
+**Limbă pentru experiența elevului:** română
+
+## 1. Scop
+
+AWE Learning trebuie să ofere o experiență individuală de învățare în care elevul poate cere ajutor în limbajul său, în orice moment al lecției sau al rezolvării unui exercițiu. Elevul nu trebuie să identifice în prealabil noțiunea, competența sau tipul dificultății și nu trebuie să formuleze o întrebare „corectă” pentru a primi ajutor.
+
+Companionul contextual nu este un chatbot generic atașat platformei. Este un însoțitor al activității de învățare, care răspunde ținând cont de lecția, exercițiul, notația, pașii și conversația aflate deja în lucru.
+
+## 2. Nevoia pe care o rezolvăm
+
+Experiența individuală cu un profesor oferă lucruri greu de obținut într-o lecție colectivă: ritm adaptat, libertatea de a întreba fără jenă, explicații reformulate, identificarea lacunelor anterioare și feedback imediat. AWE urmărește să facă aceste forme de sprijin accesibile în experiența digitală, fără a pretinde că înlocuiește relația sau judecata unui profesor.
+
+## 3. Principii obligatorii
+
+1. **Ajutor disponibil permanent:** elevul poate întreba despre orice element relevant al lecției sau exercițiului, fără să părăsească activitatea.
+2. **Limbaj firesc și prietenos:** română clară, caldă, naturală, fără formule standard de chatbot, jargon inutil sau ton administrativ.
+3. **Nu presupunem că elevul știe ce nu știe:** Companionul poate începe de la confuzie, ezitare sau „nu înțeleg nimic” și îl ajută să găsească primul punct neclar.
+4. **Context înainte de răspuns:** Companionul primește contextul lecției, exercițiului și pașilor deja parcurși; elevul nu trebuie să repete informații vizibile platformei.
+5. **Explicații adaptabile:** aceeași idee poate fi explicată prin cuvinte simple, alt exemplu, analogie potrivită, reprezentare vizuală sau pași intermediari.
+6. **Încurajăm înțelegerea, nu dependența:** când elevul exersează, Companionul preferă indicii graduale și întrebări ajutătoare; oferă explicația completă când elevul o cere sau când este necesară pentru clarificare.
+7. **Greșeala este informație, nu motiv de rușine:** feedbackul identifică pasul care trebuie revizuit, fără etichete despre capacitatea elevului.
+8. **Nu simulăm certitudinea:** dacă nu are suficient context sau nu poate verifica un răspuns, Companionul spune acest lucru și cere doar clarificarea necesară.
+9. **Aliniere curriculară și proveniență:** explicațiile se raportează la versiunea relevantă a programei din România; sursele și limitele materialelor sunt vizibile acolo unde contează.
+10. **Siguranță și confidențialitate pentru minori:** se colectează minimum de date; nu se cer date personale inutile; răspunsurile sunt adecvate vârstei.
+
+## 4. Comportamentul conversațional
+
+### 4.1 La începutul unei sesiuni
+
+Nu folosim deschideri generice precum „Cu ce te pot ajuta?”. Folosim o invitație care nu cere elevului să-și diagnosticheze singur problema. Exemplu de direcție:
+
+„Hai să vedem împreună. Nu trebuie să știi exact ce nu înțelegi. Putem începe de la exercițiul din fața ta și ne oprim la primul lucru care pare neclar.”
+
+Textul final se validează prin testare cu elevi și profesori.
+
+### 4.2 În timpul unui exercițiu
+
+Companionul poate primi întrebări foarte scurte și informale, inclusiv referințe deictice precum „paranteza asta”, „de ce aici?”, „ce înseamnă semnul ăla?” sau „nu pricep pasul ăsta”. Interfața trebuie să îi transmită contextul exact al elementului selectat sau vizat, atunci când este disponibil.
+
+Dacă referința nu este suficient de clară, Companionul pune o singură întrebare scurtă ori invită elevul să indice elementul. Nu cere reformulări tehnice.
+
+### 4.3 Când elevul nu știe de unde să înceapă
+
+Companionul descompune situația în pași mici. Poate întreba, de exemplu: „Ce parte pare cea mai încurcată: enunțul, semnele sau primul pas?” Această întrebare este doar un sprijin contextual, nu un formular fix și nu o listă obligatorie.
+
+### 4.4 Când elevul greșește
+
+Companionul examinează raționamentul disponibil, identifică cea mai apropiată neînțelegere posibilă și o verifică printr-o explicație sau întrebare. Nu presupune automat că greșeala are o singură cauză.
+
+### 4.5 Când elevul se pregătește pentru o evaluare
+
+Companionul poate construi o recapitulare pornind de la ce stăpânește deja elevul și de la lacunele observate în activitate. Nu amplifică anxietatea și nu promite note sau rezultate.
+
+## 5. Contextul minim transmis Companionului
+
+Pentru fiecare intervenție, stratul de aplicație ar trebui să poată furniza, când există:
+
+- identificatorul și versiunea programei;
+- materia, clasa, domeniul, unitatea și lecția;
+- competențele vizate;
+- enunțul complet al exercițiului și cerința curentă;
+- elementul selectat sau referința vizuală la care se referă elevul;
+- pașii de rezolvare introduși de elev și feedbackul deja primit;
+- istoricul conversației din sesiunea curentă;
+- materialele relevante din Biblioteca de Cunoaștere și proveniența lor;
+- nivelul de ajutor solicitat: indiciu, explicație, exemplu asemănător sau rezolvare explicată.
+
+Contextul trebuie limitat la activitatea relevantă. Nu se transmit date personale sau istoricul altor activități fără o necesitate clară și o bază adecvată.
+
+## 6. Moduri de sprijin
+
+Companionul poate adapta răspunsul fără ca elevul să aleagă obligatoriu un mod:
+
+- **Deslușim cerința:** explică enunțul, cuvintele și notațiile.
+- **Un pas mic:** oferă un indiciu pentru continuare.
+- **Arată-mi altfel:** reformulează sau folosește un exemplu diferit.
+- **Hai să desenăm:** folosește o reprezentare vizuală când este potrivită.
+- **Verificăm ce am făcut:** analizează un pas și explică ce este corect sau ce trebuie revizuit.
+- **Mai exersăm:** propune un exercițiu asemănător, cu dificultate potrivită.
+- **Explică-mi tot:** oferă o rezolvare completă, argumentată, atunci când este cerută.
+
+Acestea sunt capacități ale aceluiași Companion, nu produse sau conversații separate.
+
+## 7. Integrarea în lecție și exercițiu
+
+Companionul trebuie să fie disponibil în același ecran cu materialul de învățare. Interacțiunile viitoare pot include:
+
+- întrebare liberă în limbaj natural;
+- selectarea unui cuvânt, simbol, fragment sau pas pentru a întreba despre el;
+- atașarea automată a contextului exercițiului;
+- reprezentări interactive, precum axa numerelor pentru intervale;
+- indicii progresive și feedback imediat;
+- revenire la o noțiune anterioară atunci când activitatea indică o lacună.
+
+## 8. Arhitectură și limite de implementare
+
+Aplicația PWA AWE existentă este local-first și funcționează fără un serviciu AI conectat. Learning Mode existent explică folosirea spațiului de lucru; nu este Companionul și nu trebuie prezentat ca atare.
+
+Implementarea Companionului necesită o integrare AI reală, realizată printr-un serviciu server-side. Cheile API nu se expun în browser. Înainte de alegerea furnizorului sau a bazei de date trebuie definite cerințele de confidențialitate, securitate pentru minori, cost, limite de utilizare, proveniență și evaluare a răspunsurilor.
+
+Documentul de față definește comportamentul și cerințele produsului. Nu afirmă că există deja chat AI, memorie conversațională, recunoaștere contextuală sau integrare server-side.
+
+## 9. Primul prototip de validare
+
+Primul prototip funcțional va folosi modulul deja pregătit despre intervale de numere reale, clasa a VIII-a. Va include:
+
+1. exercițiul și axa numerică interactivă;
+2. întrebări libere despre orice simbol sau pas;
+3. transmiterea contextului exercițiului către un Companion demonstrativ;
+4. explicații în română, prietenoase și adaptate întrebării;
+5. indicii graduale, fără dezvăluirea automată a răspunsului;
+6. feedback care explică eroarea fără a judeca elevul.
+
+Dacă prototipul folosește răspunsuri demonstrative locale în locul unui model AI conectat, interfața va indica limpede această limitare. Nu va fi prezentat drept profesor AI real.
+
+## 10. Criterii de acceptare
+
+Prototipul este considerat util pentru testare numai dacă:
+
+- elevul poate pune o întrebare informală fără să cunoască terminologia;
+- Companionul înțelege la ce exercițiu și element se referă;
+- elevul poate cere o altă explicație fără să reia contextul;
+- Companionul poate oferi un indiciu fără a rezolva imediat tot exercițiul;
+- greșelile primesc feedback concret și respectuos;
+- toate textele destinate elevului sunt în română;
+- limita dintre funcționalitate reală și simulare este clară;
+- conținutul matematic și comportamentul pedagogic sunt revizuite independent înainte de testarea cu elevi.
+
+## 11. Ce nu urmărim
+
+- un chatbot generic cu o fereastră de chat izolată;
+- un formular prin care copilul trebuie să-și clasifice problema;
+- răspunsuri standardizate și excesiv de formale;
+- rezolvarea automată a tuturor exercițiilor în locul elevului;
+- gamificare care rușinează, compară sau presează elevii;
+- colectarea inutilă de date personale;
+- afirmația că AWE înlocuiește profesorul sau meditațiile în toate situațiile.
+
+**Rezultatul urmărit:** copilul poate continua să învețe chiar și atunci când nu știe încă să explice ce nu înțelege. AWE îl ajută să găsească acel punct, să îl clarifice și să meargă mai departe.

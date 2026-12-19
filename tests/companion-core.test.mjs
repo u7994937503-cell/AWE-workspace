@@ -4,6 +4,7 @@ import {
   pregatesteCerere,
   identificaReferinta,
   recupereazaMateriale,
+  recupereazaFragmente,
   obtineStareaBibliotecii
 } from "../learning/companion-core.mjs";
 
@@ -65,4 +66,32 @@ test("materialele din altă clasă sau altă țară nu sunt recuperate", () => {
   });
   assert.equal(rezultat.stare, "material_indisponibil");
   assert.deepEqual(rezultat.materiale, []);
+});
+
+
+test("biblioteca recuperează fragmentul potrivit și păstrează proveniența", () => {
+  const rezultat = recupereazaFragmente({
+    tara: "România",
+    limba: "ro",
+    disciplina: "Matematică",
+    clasa: "a VIII-a",
+    intrebare: "De ce 4 nu aparține intervalului? Paranteză rotundă."
+  });
+  assert.equal(rezultat.stare, "fragmente_gasite_neaprobate");
+  assert.ok(rezultat.fragmente.length > 0);
+  assert.ok(rezultat.fragmente.some(f => f.identificator === "capete-incluse-excluse"));
+  assert.equal(rezultat.fragmente[0].eligibil_pentru_publicare_elevi, false);
+  assert.equal(rezultat.fragmente[0].stare_editoriala, "în curs de revizie");
+});
+
+test("biblioteca nu returnează fragmente pentru o clasă diferită", () => {
+  const rezultat = recupereazaFragmente({
+    tara: "România",
+    limba: "ro",
+    disciplina: "Matematică",
+    clasa: "a VII-a",
+    intrebare: "paranteză"
+  });
+  assert.equal(rezultat.stare, "material_indisponibil");
+  assert.deepEqual(rezultat.fragmente, []);
 });

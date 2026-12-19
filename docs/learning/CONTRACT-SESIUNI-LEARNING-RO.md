@@ -40,3 +40,16 @@ Adaptorul persistent trebuie să ofere TTL/ștergere automată, criptare în tra
 Managerul poate fi conectat la endpoint prin `resolveContext: async ({ sessionToken }) => manager.rezolva(sessionToken)`. Înainte de folosirea în producție trebuie adăugate autentificarea reală și legarea sesiunii de principalul autorizat, astfel încât un token să nu poată fi folosit în afara contului/sesiunii căreia îi aparține.
 
 Acest modul nu transformă demonstrația actuală într-un Companion AI activ și nu este inclus în build-ul public GitHub Pages.
+
+
+## Izolarea sesiunii între elevi
+
+Fiecare sesiune este legată la creare de un identificator intern stabil al principalului autentificat (`ownerId`). Acest identificator este stocat separat de rezumatul pedagogic și nu este trimis Companionului ca parte a contextului lecției.
+
+- `creeaza(context, ownerId)` cere proprietarul autentificat.
+- `rezolva(token, ownerId)` returnează contextul numai dacă proprietarul corespunde.
+- `revoca(token, ownerId)` permite revocarea numai proprietarului.
+- Pentru un token valid, dar aparținând altui elev, răspunsul este generic `sesiune_necunoscuta`, fără dezvăluirea existenței sesiunii.
+- Autentificarea principalului este separată de tokenul sesiunii Learning. Endpointul apelează `authorize(request)`, apoi verifică tokenul pedagogic prin manager cu identificatorul principalului autentificat.
+
+Endpointul poate primi direct `sessionManager`; alternativa `resolveContext` rămâne posibilă doar dacă adaptorul implementat de host aplică aceeași verificare de proprietar.

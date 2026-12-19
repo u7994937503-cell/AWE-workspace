@@ -44,7 +44,7 @@ const exercitii = [{
     {
       numar: 2,
       titlu: "Verifică paranteza de la capăt",
-      indicatie: "La capătul 4, paranteza este deschisă. Ce ne spune acest semn despre includerea capătului?",
+      indicatie: "La capătul 4 apare o paranteză deschisă. Ce ne spune acest semn despre includerea capătului?",
       fragment_asociat: "capete-incluse-excluse",
       concept: "capăt inclus sau exclus",
       eroare_posibila: "Presupunerea că orice capăt al intervalului este inclus."

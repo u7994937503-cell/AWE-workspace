@@ -1,8 +1,11 @@
-# AWE 2.3.0 — Task Management
+# AWE 2.4.0 — Task Board
 
 A lightweight, local-first project workspace. This release adds practical task discovery and organization without changing task records or existing workflows.
 
 ## What's new
+- Switch between the existing filtered task list and a four-column Kanban board: Open, In progress, Blocked and Completed.
+- Board cards show task priority, due date and description, with the existing task status and blocker actions.
+- The list and its search, filters and sorting remain available; switching views does not change saved task data.
 - Search tasks by title and description.
 - Filter by status: Open, In progress, Blocked and Completed.
 - Filter by priority: High, Normal and Low.

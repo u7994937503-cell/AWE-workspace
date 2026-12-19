@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { creeazaEndpointInvatare } from "../server/learning/endpoint.mjs";
 import { creeazaContextConversatie } from "../learning/conversation-state.mjs";
+import { creeazaManagerSesiuni, creeazaStocMemoriePentruTeste } from "../server/learning/session-store.mjs";
 
 const origin = "https://aweplatform.wordpress.com";
 
@@ -187,4 +188,70 @@ test("endpoint: limitează dimensiunea corpului înainte de parsare", async () =
   const response = await handle(cerere("x".repeat(5000)));
   assert.equal(response.status, 413);
   assert.equal((await response.json()).stare, "cerere_prea_mare");
+});
+
+
+test("endpoint: managerul refuză folosirea sesiunii altui elev", async () => {
+  const store = creeazaStocMemoriePentruTeste();
+  const manager = creeazaManagerSesiuni({
+    store,
+    tokenFactory: () => "f".repeat(48)
+  });
+  const created = await manager.creeaza(creeazaContextConversatie({
+    exercitiu_activ: {
+      identificator: "ex-01-c",
+      disciplina: "Matematică",
+      clasa: "a VIII-a"
+    },
+    pas_curent: 2,
+    element_selectat: "right-bracket"
+  }), "elev-proprietar");
+  const handle = creeazaEndpointInvatare(dependente({
+    sessionManager: manager,
+    resolveContext: undefined,
+    authorize: async () => ({ id: "alt-elev" })
+  }));
+  const response = await handle(cerere("Nu înțeleg semnul ăsta.", {
+    headers: { "X-AWE-Session": created.token }
+  }));
+  assert.equal(response.status, 404);
+  assert.equal((await response.json()).stare, "sesiune_necunoscuta");
+});
+
+test("endpoint: autentificarea nu primește tokenul pedagogic", async () => {
+  let argsCount = -1;
+  const handle = creeazaEndpointInvatare(dependente({
+    authorize: async (...args) => {
+      argsCount = args.length;
+      return { id: "principal-test" };
+    }
+  }));
+  await handle(cerere("Întrebare"));
+  assert.equal(argsCount, 1);
+});
+
+test("endpoint: managerul de sesiuni este folosit cu identitatea principalului autentificat", async () => {
+  const store = creeazaStocMemoriePentruTeste();
+  const manager = creeazaManagerSesiuni({
+    store,
+    tokenFactory: () => "g".repeat(48)
+  });
+  const created = await manager.creeaza(creeazaContextConversatie({
+    exercitiu_activ: {
+      identificator: "ex-01-c",
+      disciplina: "Matematică",
+      clasa: "a VIII-a"
+    },
+    pas_curent: 2,
+    element_selectat: "right-bracket"
+  }), "principal-test");
+  const handle = creeazaEndpointInvatare(dependente({
+    sessionManager: manager,
+    resolveContext: undefined
+  }));
+  const response = await handle(cerere("Nu înțeleg semnul ăsta.", {
+    headers: { "X-AWE-Session": created.token }
+  }));
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).stare, "raspuns_disponibil");
 });

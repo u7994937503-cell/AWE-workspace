@@ -35,6 +35,7 @@ function setup(overrides = {}) {
       context: contextInitial()
     }),
     canStartLearner: async () => true,
+    canUpdateContext: async () => true,
     ...overrides
   };
   return { manager, handle: creeazaEndpointSesiuniLearning(deps) };
@@ -158,4 +159,48 @@ test("sesiuni 10 — limitează dimensiunea corpului și metoda HTTP", async () 
   assert.equal(wrongMethod.status, 405);
   const tooLarge = await handle(request("creeaza", { exercitiu_id: exerciseId, padding: "x".repeat(3000) }));
   assert.equal(tooLarge.status, 413);
+});
+
+
+test("sesiuni 11 — actualizarea este refuzată dacă verificarea explicită lipsește", async () => {
+  const { manager } = setup();
+  const created = await manager.creeaza(contextInitial(), "elev-1");
+  const handle = creeazaEndpointSesiuniLearning({
+    authorize: async () => ({ id: "elev-1" }),
+    rateLimit: async () => ({ allowed: true }),
+    sessionManager: manager
+  });
+  const response = await handle(request("actualizeaza", {
+    eveniment: { tip: "seteaza_pas", pas: 2 }
+  }, created.token));
+  assert.equal(response.status, 403);
+  assert.equal((await response.json()).stare, "tranzitie_nepermisa");
+  assert.equal((await manager.rezolva(created.token, "elev-1")).context.pas_curent, 1);
+});
+
+test("sesiuni 12 — verificarea de actualizare primește contextul vechi și cel nou", async () => {
+  let received;
+  const { manager, handle } = setup({
+    canUpdateContext: async args => { received = args; return true; }
+  });
+  const created = await manager.creeaza(contextInitial(), "elev-1");
+  const response = await handle(request("actualizeaza", {
+    eveniment: { tip: "seteaza_pas", pas: 3 }
+  }, created.token));
+  assert.equal(response.status, 200);
+  assert.equal(received.contextAnterior.pas_curent, 1);
+  assert.equal(received.contextNou.pas_curent, 3);
+});
+
+test("sesiuni 13 — CORS permite doar originea configurată și răspunde la preflight", async () => {
+  const { handle } = setup({ allowedOrigins: [origin] });
+  const preflight = await handle(new Request("https://api.example.test/api/invatare/sesiuni/creeaza", {
+    method: "OPTIONS", headers: { Origin: origin }
+  }));
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get("Access-Control-Allow-Origin"), origin);
+  const denied = await handle(new Request("https://api.example.test/api/invatare/sesiuni/creeaza", {
+    method: "OPTIONS", headers: { Origin: "https://evil.example" }
+  }));
+  assert.equal(denied.status, 403);
 });

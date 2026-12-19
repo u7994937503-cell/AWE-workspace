@@ -72,9 +72,10 @@ function cors(origin, allowedOrigins) {
 
 /**
  * Contractul dependențelor:
- * - authorize(request, sessionToken) -> principal | null
+ * - authorize(request) -> principal | null (autentificare separată de sesiunea Learning)
  * - rateLimit({ principal, sessionToken }) -> { allowed, retryAfterSeconds? }
- * - resolveContext({ principal, sessionToken }) -> { context } din stocare server-side
+ * - sessionManager.rezolva(token, ownerId) -> sesiune legată de principal; sau
+ * - resolveContext({ principal, sessionToken }) -> { context } cu verificare de proprietar
  * - generator.genereaza({ intrebare, rezultatContextual }) -> rezultat adaptor
  * - canServeLearner({ principal, rezultatContextual }) -> boolean
  *
@@ -85,6 +86,7 @@ export function creeazaEndpointInvatare({
   authorize,
   rateLimit,
   resolveContext,
+  sessionManager,
   generator,
   canServeLearner = async () => false
 } = {}) {
@@ -114,18 +116,19 @@ export function creeazaEndpointInvatare({
     }
 
     const token = request.headers.get("X-AWE-Session");
-    if (!token || token.length > 256) {
+    if (!token || token.length > 128) {
       return json({ stare: "autentificare_necesara" }, 401, corsHeaders);
     }
 
     if (typeof authorize !== "function" || typeof rateLimit !== "function" ||
-        typeof resolveContext !== "function") {
+        (typeof resolveContext !== "function" &&
+         (!sessionManager || typeof sessionManager.rezolva !== "function"))) {
       return json({ stare: "serviciu_neconfigurat" }, 503, corsHeaders);
     }
 
     let principal;
     try {
-      principal = await authorize(request, token);
+      principal = await authorize(request);
     } catch {
       return json({ stare: "autentificare_esec" }, 401, corsHeaders);
     }
@@ -166,7 +169,18 @@ export function creeazaEndpointInvatare({
 
     let session;
     try {
-      session = await resolveContext({ principal, sessionToken: token });
+      if (sessionManager) {
+        const ownerId = typeof principal.id === "string" ? principal.id : principal.sub;
+        if (typeof ownerId !== "string" || !ownerId.trim()) {
+          return json({ stare: "identitate_nevalida" }, 401, corsHeaders);
+        }
+        const rezultatSesiune = await sessionManager.rezolva(token, ownerId);
+        session = rezultatSesiune?.stare === "sesiune_activa"
+          ? { context: rezultatSesiune.context }
+          : null;
+      } else {
+        session = await resolveContext({ principal, sessionToken: token });
+      }
     } catch {
       return json({ stare: "context_indisponibil" }, 503, corsHeaders);
     }

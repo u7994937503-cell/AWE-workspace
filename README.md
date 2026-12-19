@@ -1,23 +1,27 @@
-# AWE 10.0.0 — Guided Workspace
+# AWE 10.1.0 — Guided Workspace
 
-A lightweight, local-first project workspace with a simpler guided entry point and an optional Advanced view.
+A lightweight, local-first project workspace with a simpler guided entry point, contextual section help and an optional Advanced view.
 
-## What's new
+## What's included
 - Guided is the default view. It starts with the user's goal rather than the workspace's internal architecture.
 - The offline AWE Guide recommends a useful next step from the selected project's existing local data.
 - Direct shortcuts open the right place to create a project, add sources, complete a brief, plan tasks, create a deliverable or prepare an external AI handoff.
-- Advanced view reveals the full workspace: operations, automation, intelligence, control center, integrity checks, dashboard, releases and provenance.
-- Basic terms are explained in plain language inside the workspace.
-- The guide clearly distinguishes local guidance from a connected AI agent. No AI model is connected and no external processing is claimed.
+- Collapsible, plain-language help is now available inside every main workspace area, including advanced operations, automation, intelligence, integrity, delivery and release management.
+- Basic terms are explained in the guide.
+- Advanced view reveals the full workspace.
+
+## Truthful capability boundaries
+- The guide and contextual help work locally and offline; they are not connected AI agents.
+- Project Intelligence and Workspace Intelligence are deterministic, rule-based local checks.
+- AI Handoff prepares information for a third-party AI tool selected and operated by the user. AWE does not connect to that provider or send information automatically.
+- A child-oriented learning mode and conversational AI agents are future development, not current features.
 
 ## Preserved and compatible
 - Existing local storage key remains `awe-workspace-v054`.
 - Workspace JSON remains version 1. No migration, schema change or re-import is required.
 - Existing projects, sources, notes, briefs, evidence maps, task dependencies, tasks, results, AI handoffs, deliverables, releases, automations and histories remain intact.
-- Guided/Advanced preference is stored separately from project data; it does not modify workspace exports.
+- Guided/Advanced preference remains stored separately from project data.
 
 ## Privacy and hosting
-- The guide uses fixed local rules and the data already stored in the browser.
-- All existing workspace operations remain local unless the user deliberately copies a prepared handoff into an external AI tool.
+- Workspace data remains in local browser storage and is not synchronised between devices.
 - No AI API, remote scripts, external fonts, telemetry, analytics, paid services or external uploads are introduced.
-- Workspace data remains in local browser storage and is not synchronized between devices.

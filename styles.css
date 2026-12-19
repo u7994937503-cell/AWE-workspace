@@ -164,3 +164,44 @@
 .deliverable-version{padding:10px 0;border-bottom:1px solid var(--line)}
 .deliverable-version strong{font:600 12px Arial,sans-serif}
 @media(max-width:620px){.deliverable-form-grid,.deliverable-links{grid-template-columns:1fr}.deliverable-card-head{flex-direction:column}.deliverable-card-head .button{width:100%}}
+
+
+/* AWE 5.0.0 · Project Release Management */
+.release-intro,.release-snapshot-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#f8f6f0;margin:10px 0}
+.release-form{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#faf8f2;margin:12px 0}
+.release-form h3{margin:0;color:var(--green);font:600 14px Arial,sans-serif}
+.release-form label{display:grid;gap:5px;font:12px Arial,sans-serif;color:var(--muted)}
+.release-form input,.release-form textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;background:#fff;padding:9px;color:var(--ink);font:13px Arial,sans-serif}
+.release-form-grid{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.release-deliverable-picker{display:grid;gap:7px;border:1px solid var(--line);border-radius:8px;padding:10px}
+.release-deliverable-picker legend{font:600 12px Arial,sans-serif;color:var(--green);padding:0 4px}
+.release-option{display:flex!important;grid-template-columns:none!important;align-items:flex-start;gap:8px!important;padding:7px;border-bottom:1px solid var(--line)}
+.release-option input{width:auto;margin:2px 0 0;accent-color:var(--green);flex:0 0 auto}
+.release-option span{display:grid;gap:3px}
+.release-option strong{font:600 12px Arial,sans-serif;color:var(--ink)}
+.release-option small{font:10px Arial,sans-serif;color:var(--muted)}
+.release-readiness{min-height:35px}
+.release-check{padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.release-check>strong{font:600 12px Arial,sans-serif}
+.release-check ul{margin:6px 0 0;padding-left:20px;font:11px/1.5 Arial,sans-serif}
+.release-check p{margin:6px 0 0}
+.release-check.ready{border-color:#b9cfb8;background:#f5f8f2}
+.release-check.not-ready{border-color:#ded5c4;background:#faf8f2}
+.release-warnings{margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font:11px Arial,sans-serif}
+.release-warnings strong{color:var(--muted)}
+.release-list{display:grid;gap:12px}
+.release-card{border:1px solid var(--line);border-radius:10px;padding:13px;margin:12px 0;background:#fff}
+.release-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.release-card-head h3{margin:0 0 4px;color:var(--green);font:600 15px Arial,sans-serif}
+.release-card-head .button{flex:0 0 auto}
+.release-deliverable-list{display:grid;gap:7px;margin:8px 0}
+.release-deliverable-list>div{display:grid;gap:3px;padding:8px;border:1px solid var(--line);border-radius:7px;background:#faf8f2}
+.release-deliverable-list strong{font:600 12px Arial,sans-serif}
+.release-history{display:grid;gap:4px;padding-top:8px;border-top:1px solid var(--line)}
+.release-history>strong{font:600 11px Arial,sans-serif;color:var(--green)}
+.release-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.release-snapshot{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.release-snapshot summary{cursor:pointer;color:var(--green);font:600 12px Arial,sans-serif}
+.release-snapshot h4{font:600 12px Arial,sans-serif;margin:12px 0 5px}
+.release-snapshot pre{max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border:1px solid var(--line);border-radius:7px;background:#faf8f2;font:11px/1.5 Arial,sans-serif}
+@media(max-width:620px){.release-form-grid{grid-template-columns:1fr}.release-card-head{flex-direction:column}.release-card-head .button{width:100%}}

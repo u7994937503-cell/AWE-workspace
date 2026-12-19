@@ -1,27 +1,24 @@
-# AWE Prototype 1.6.0 — Evidence Traceability
+# AWE 2.0.0 — Project Setup
 
-A lightweight, local-first continuation of AWE 1.5.1.
+A lightweight, local-first project workspace. This release moves AWE beyond imported demo workspaces by allowing projects and their working briefs to be created and maintained directly in the app.
 
 ## What's new
-- Evidence lifecycle events now expose the document references recorded with that event.
-- From each lifecycle entry, open the exact supporting document directly in the existing read-only Source Viewer.
-- Completion entries link to the document IDs captured at resolution time, not merely the current evidence map.
-- If a recorded document is no longer available in the project, the history reports the unavailable reference instead of silently dropping it.
-- Events that did not record document evidence are clearly identified.
-- This is navigation and traceability only; it does not change evidence mappings, task statuses, or source contents.
+- Create a project from the Projects panel without preparing a JSON file.
+- Edit the project name and brief: intended outcome, audience, constraints and success criteria.
+- Add or revise a project plan as one step per line, then convert those steps into tasks using the existing task workflow.
+- Record project creation and detail updates in the activity history.
+- Protect mapped evidence: a brief section with mapped documents cannot be silently changed to a different claim, and a section with an evidence action cannot be cleared while that action remains.
 
 ## Preserved
 - Same local storage key: `awe-workspace-v054`.
-- Same version-1 JSON workspace schema; no new required fields or migration.
-- No deletion, reset, or re-import. Existing projects, briefs, documents, manual notes, citations, results, events, tasks and lifecycle histories remain intact.
-- Existing evidence requirements, completed-evidence protection, Source Integrity, Source Capture, Viewer, Search, References, Brief Source Linking, Evidence Mapping, Evidence Coverage, task lifecycle, Dashboard and Project Intelligence.
+- Same version-1 JSON workspace schema; all new fields are already part of the existing project shape.
+- Existing projects, documents, manual notes, citations, results, evidence mappings, lifecycle histories, tasks and activity remain intact.
+- No reset, deletion, migration or re-import is required.
+- Existing Source Capture, Viewer, Search, References, Source Integrity, Brief Source Linking, Evidence Mapping, Evidence Coverage, Evidence Actions, Evidence Lifecycle, Evidence Traceability, Dashboard and Project Intelligence remain available.
 
 ## Privacy and hosting
-- Evidence traceability runs locally in the browser.
+- All workspace operations run locally in the browser.
 - No remote scripts, fonts, APIs, analytics, telemetry or paid services.
-- Workspace data remains in browser local storage; export backups regularly.
+- Workspace data remains in browser local storage. Export backups regularly.
 - PWA installation and offline caching require HTTPS.
-- This repository contains application code only, not the user's workspace backup.
-
-### 1.6.0
-Lifecycle history now provides direct links to the source documents captured by each event. Older lifecycle entries remain unchanged and can only open sources if their event already recorded document IDs.
+- This repository contains application code only, not the user's private workspace backup.

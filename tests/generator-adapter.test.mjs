@@ -53,6 +53,7 @@ test("referința ambiguă se clarifică înainte de orice apel către generator"
   });
   assert.equal(rezultat.stare, "clarificare_necesara");
   assert.equal(rezultat.apel_generator, false);
+  assert.equal(rezultat.poate_fi_afisat_elevului, true);
   assert.equal(apeluri, 0);
 });
 

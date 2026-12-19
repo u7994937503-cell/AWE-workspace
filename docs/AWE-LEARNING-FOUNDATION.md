@@ -241,8 +241,15 @@ A prototype is not ready merely because a chat box responds. It must demonstrate
 9. It has passed the required privacy, security and child-safety review.
 10. The existing AWE Workspace data and offline functionality remain intact.
 
-## 12. Immediate next action
+## 12. Current foundation artefacts and immediate next action
 
-Create the **Romania · Mathematics · Grades V–VIII curriculum map**, starting with Grade VIII. Extract the official programme into a structured index of domains, content elements, competencies and prerequisites. Then select a small initial set of Grade VIII topics for reviewed learning content.
+The first curriculum foundation artefacts have been created in the AWE repository:
 
-This curriculum map is the first concrete building block. It comes before choosing an AI provider or adding a chat interface, because a conversational interface without trustworthy educational knowledge would only create the appearance of an educational product.
+- `docs/curriculum/RO-MATH-GRADE-VIII.md` — Grade VIII curriculum map.
+- `docs/curriculum/RO-MATH-GRADES-V-VII.md` — first-pass structured synthesis for grades V–VII, pending exact competency mapping and educator review.
+- `docs/curriculum/RO-EN-VIII-MATHEMATICS-2027.md` — separate index of the approved National Evaluation 2027 mathematics programme (Order no. 5757/2026).
+- `docs/learning/KNOWLEDGE-LIBRARY-DATA-MODEL.md` — proposed Knowledge Library record model and retrieval metadata.
+
+The immediate next action is to validate the grade V–VII synthesis against every grade-specific section of the official programme, attach the exact specific competency identifiers to each content cluster, and review the cross-grade prerequisite links. Then select a small Grade VIII pilot set and author original explanations, worked examples and exercises.
+
+This comes before choosing an AI provider or adding a chat interface. A conversational interface without trustworthy, traceable educational knowledge would only create the appearance of an educational product.

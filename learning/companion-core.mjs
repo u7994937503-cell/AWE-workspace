@@ -6,6 +6,7 @@
 
 import { material as lectieIntervale, cautaFragmente } from "./library/ro-mate-viii-intervale.mjs";
 import { recupereazaContextExercitiu as cautaContextExercitiu } from "./exercises/ro-mate-viii-intervale.mjs";
+import { rezumatContextConversatie } from "./conversation-state.mjs";
 
 const LIMBA_ACCEPTATA = "ro";
 const CONTEXTE_CUNOSCUTE = new Set([
@@ -156,4 +157,98 @@ export function recupereazaContextExercitiu({
     tara, limba, disciplina, clasa, identificator_exercitiu,
     pas_curent, element_selectat
   });
+}
+
+
+/**
+ * Orchestrare deterministă între starea conversației, exercițiul activ
+ * și biblioteca locală. Nu interpretează liber limbajul natural și nu
+ * generează răspunsul; rezolvă referințele explicite sau cere clarificare.
+ */
+export function pregatesteContextConversatiePentruMesaj({ context, intrebare } = {}) {
+  const rezumat = rezumatContextConversatie(context);
+  if (rezumat.stare !== "context_valid") {
+    return { stare: "context_invalid", clarificare: null, context: null, fragmente: [] };
+  }
+  if (!textValabil(intrebare, 500)) {
+    return { stare: "mesaj_invalid", clarificare: null, context: rezumat.rezumat, fragmente: [] };
+  }
+
+  const stare = rezumat.rezumat;
+  const cerere = pregatesteCerere({
+    limba: stare.limba,
+    mesaj: intrebare,
+    context: { element_selectat: stare.element_selectat }
+  });
+  if (cerere.stare !== "cerere_valida") {
+    return { stare: cerere.stare, clarificare: null, context: stare, fragmente: [] };
+  }
+
+  const referinta = identificaReferinta(cerere.mesaj, cerere.context.element_selectat);
+  if (referinta.stare === "clarificare_necesara") {
+    return {
+      stare: "clarificare_necesara",
+      clarificare: referinta.intrebare,
+      referinta,
+      context: stare,
+      context_exercitiu: null,
+      fragmente: []
+    };
+  }
+
+  const exercitiu = stare.exercitiu_activ;
+  if (!exercitiu?.identificator || !exercitiu.disciplina || !exercitiu.clasa) {
+    return {
+      stare: "context_exercitiu_indisponibil",
+      clarificare: null,
+      referinta,
+      context: stare,
+      context_exercitiu: null,
+      fragmente: []
+    };
+  }
+
+  const contextExercitiu = recupereazaContextExercitiu({
+    tara: stare.tara,
+    limba: stare.limba,
+    disciplina: exercitiu.disciplina,
+    clasa: exercitiu.clasa,
+    identificator_exercitiu: exercitiu.identificator,
+    pas_curent: stare.pas_curent,
+    element_selectat: stare.element_selectat
+  });
+  if (contextExercitiu.stare !== "context_exercitiu_gasit_neaprobat") {
+    return {
+      stare: contextExercitiu.stare,
+      clarificare: null,
+      referinta,
+      context: stare,
+      context_exercitiu: null,
+      fragmente: []
+    };
+  }
+
+  const detaliu = contextExercitiu.context.element_selectat;
+  const cautare = [
+    cerere.mesaj,
+    detaliu?.rol || "",
+    detaliu?.explicatie_contextuala || "",
+    contextExercitiu.context.pas_curent.concept || ""
+  ].join(" ");
+  const fragmente = recupereazaFragmente({
+    tara: stare.tara,
+    limba: stare.limba,
+    disciplina: exercitiu.disciplina,
+    clasa: exercitiu.clasa,
+    intrebare: cautare
+  });
+
+  return {
+    stare: "context_recuperat_neaprobat",
+    clarificare: null,
+    referinta,
+    context: stare,
+    context_exercitiu: contextExercitiu.context,
+    fragmente: fragmente.fragmente
+  };
 }

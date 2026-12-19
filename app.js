@@ -4,6 +4,15 @@ const $=id=>document.getElementById(id);
 let workspace=loadLocal();let activeProjectId=workspace.activeProjectId||workspace.projects[0]?.id||null;let taskFilters={query:'',status:'all',priority:'all',due:'all',sort:'priority'};let taskView='list';
 let handoffSelectedSourceIds=null;let handoffKnownSourceIds=[];let handoffLastContext=null;
 const UI_MODE_KEY='awe-workspace-ui-v100';
+const LEARNING_LESSONS=[
+ {id:'understand-workspace',title:'Understand the workspace',description:'Explore the workspace overview and learn where projects, sources, tasks and outputs fit together.',practice:'Open the Workspace Control Center and identify the main areas you will use.',target:'overview',action:'Explore the workspace'},
+ {id:'create-project',title:'Create your first project',description:'Give one piece of work a clear name. AWE keeps its brief, sources, tasks and outputs together.',practice:'Create a project for something real you want to work on.',target:'projects',action:'Open Projects'},
+ {id:'add-sources',title:'Add source material',description:'Bring in a text document or write a manual note. Documents can support evidence; notes remain context.',practice:'Add one useful document or a manual note to your project.',target:'sources',action:'Open Sources'},
+ {id:'write-brief',title:'Write a project brief',description:'Describe the intended outcome, audience, constraints and what success will look like.',practice:'Complete the brief fields that matter for your project. You can refine them later.',target:'brief',action:'Open the project brief'},
+ {id:'plan-tasks',title:'Turn the work into tasks',description:'Break the project into specific actions. Add dependencies only when one task genuinely needs another first.',practice:'Create or convert at least one practical task, then review its status.',target:'tasks',action:'Open Tasks'},
+ {id:'create-deliverable',title:'Create a deliverable',description:'Save a concrete result inside the project, such as a document, design, research summary or written output.',practice:'Create a deliverable with its actual content and link any relevant sources or tasks.',target:'deliverables',action:'Open Deliverables'},
+ {id:'review-release',title:'Review and prepare a release',description:'Review the project structure and, when approved work is ready, gather it into a release snapshot.',practice:'Review the project overview. Prepare a release only when its real readiness checks pass.',target:'releases',action:'Open Project Releases'}
+];
 let workspaceUIMode='guided';
 try{workspaceUIMode=localStorage.getItem(UI_MODE_KEY)==='advanced'?'advanced':'guided';}catch(_){}
 
@@ -33,7 +42,10 @@ for(const release of releases){
   for(const ref of item.sourceRefs||[]){const source=smap.get(ref.id);if(!source||source.projectId!==release.projectId||source.type!=='document')fail('A project release contains an invalid document reference.');}
  }
 }
-if(d.activeProjectId&&!pids.has(d.activeProjectId))fail('Active project reference is invalid.');return {version:1,projects:d.projects,sources:d.sources,tasks:d.tasks,events:d.events,results:d.results||[],deliverables,releases,automationRules,activeProjectId:d.activeProjectId||d.projects[0]?.id||null};}
+const learningProgress=d.learningProgress===undefined?{completedLessonIds:[],updatedAt:null}:d.learningProgress;
+if(!learningProgress||typeof learningProgress!=='object'||Array.isArray(learningProgress)||!Array.isArray(learningProgress.completedLessonIds)||learningProgress.completedLessonIds.length>LEARNING_LESSONS.length||learningProgress.completedLessonIds.some(id=>!LEARNING_LESSONS.some(lesson=>lesson.id===id))||(learningProgress.updatedAt!==null&&learningProgress.updatedAt!==undefined&&typeof learningProgress.updatedAt!=='string'))fail('Invalid Learning Mode progress.');
+if(d.activeProjectId&&!pids.has(d.activeProjectId))fail('Active project reference is invalid.');
+return {version:1,projects:d.projects,sources:d.sources,tasks:d.tasks,events:d.events,results:d.results||[],deliverables,releases,automationRules,learningProgress:{completedLessonIds:[...new Set(learningProgress.completedLessonIds)],updatedAt:learningProgress.updatedAt||null},activeProjectId:d.activeProjectId||d.projects[0]?.id||null};}
 
 function runIntegrityCheck(){
  const issues=[],info=[],projects=workspace.projects||[],sources=workspace.sources||[],tasks=workspace.tasks||[],events=workspace.events||[],results=workspace.results||[];
@@ -584,7 +596,7 @@ function setWorkspaceUIMode(mode){
  renderGuide();
 }
 function openGuideSection(key){
- const targets={projects:'projectsPanel',sources:'projectSourcesPanel',brief:'projectBriefPanel',tasks:'projectTasksPanel',deliverables:'projectDeliverablesPanel',handoff:'aiHandoffPanel',releases:'projectReleasesPanel',overview:'workspaceControlCenter'};
+ const targets={projects:'projectsPanel',sources:'projectSourcesPanel',brief:'projectBriefPanel',tasks:'projectTasksPanel',deliverables:'projectDeliverablesPanel',handoff:'aiHandoffPanel',releases:'projectReleasesPanel',overview:'workspaceControlCenter',learning:'learningModePanel'};
  const target=$(targets[key]||'');
  if(!target){$('guideStatus').textContent='That workspace area is not available in this version.';return;}
  const revealPanel=target.closest('.guided-advanced')||target;
@@ -616,7 +628,33 @@ function renderGuide(){
  host.innerHTML='<div class="guide-next-copy"><span class="guide-kicker">A USEFUL NEXT STEP</span><h3>'+esc(step.title)+'</h3><p>'+esc(step.description)+'</p></div><button class="button primary" type="button" data-guide-go="'+step.target+'">'+esc(step.action)+'</button>';
 }
 
-function render(){const p=workspace.projects.find(x=>x.id===activeProjectId);$('projects').innerHTML=workspace.projects.length?workspace.projects.map(x=>`<div class="item"><strong>${esc(x.name)}</strong><div class="small">${esc(x.brief?.title||'Project brief not set')}</div><button class="button" data-project="${esc(x.id)}">${x.id===activeProjectId?'Selected':'Open project'}</button></div>`).join(''):'<p class="muted">No projects imported.</p>';
+
+function renderLearningMode(){
+ const host=$('learningLessons'),summary=$('learningProgress');
+ if(!host||!summary)return;
+ const progress=workspace.learningProgress||{completedLessonIds:[],updatedAt:null};
+ const completed=new Set(progress.completedLessonIds||[]);
+ const count=LEARNING_LESSONS.filter(lesson=>completed.has(lesson.id)).length;
+ const percent=Math.round(count/LEARNING_LESSONS.length*100);
+ summary.innerHTML='<div class="learning-progress-copy"><strong>'+count+' of '+LEARNING_LESSONS.length+' lessons completed</strong><span class="small">'+percent+'% of the learning path</span></div><div class="learning-progress-track"><span style="width:'+percent+'%"></span></div>';
+ host.innerHTML=LEARNING_LESSONS.map((lesson,index)=>{
+  const done=completed.has(lesson.id);
+  return '<article class="learning-lesson '+(done?'is-complete':'')+'"><div class="learning-lesson-number">'+(done?'✓':String(index+1).padStart(2,'0'))+'</div><div class="learning-lesson-content"><div class="learning-lesson-heading"><h3>'+esc(lesson.title)+'</h3><span class="learning-lesson-state">'+(done?'Completed':'Lesson '+(index+1))+'</span></div><p>'+esc(lesson.description)+'</p><div class="learning-practice"><strong>Try this</strong><span>'+esc(lesson.practice)+'</span></div><div class="learning-lesson-actions"><button class="button" type="button" data-learning-open="'+lesson.target+'">'+esc(lesson.action)+'</button><button class="button '+(done?'':'primary')+'" type="button" data-learning-complete="'+lesson.id+'">'+(done?'Reopen lesson':'Mark complete')+'</button></div></div></article>';
+ }).join('');
+ host.querySelectorAll('[data-learning-open]').forEach(button=>button.addEventListener('click',()=>openGuideSection(button.dataset.learningOpen)));
+ host.querySelectorAll('[data-learning-complete]').forEach(button=>button.addEventListener('click',()=>toggleLearningLesson(button.dataset.learningComplete)));
+}
+function toggleLearningLesson(id){
+ if(!LEARNING_LESSONS.some(lesson=>lesson.id===id))return;
+ const previous=workspace.learningProgress||{completedLessonIds:[],updatedAt:null};
+ const completed=new Set(previous.completedLessonIds||[]);
+ if(completed.has(id))completed.delete(id);else completed.add(id);
+ workspace.learningProgress={completedLessonIds:LEARNING_LESSONS.filter(lesson=>completed.has(lesson.id)).map(lesson=>lesson.id),updatedAt:new Date().toISOString()};
+ try{save();renderLearningMode();}
+ catch(error){workspace.learningProgress=previous;const summary=$('learningProgress');if(summary)summary.textContent='Learning progress could not be saved: '+String(error&&error.message||error);}
+}
+
+function render(){const p=workspace.projects.find(x=>x.id===activeProjectId);renderLearningMode();$('projects').innerHTML=workspace.projects.length?workspace.projects.map(x=>`<div class="item"><strong>${esc(x.name)}</strong><div class="small">${esc(x.brief?.title||'Project brief not set')}</div><button class="button" data-project="${esc(x.id)}">${x.id===activeProjectId?'Selected':'Open project'}</button></div>`).join(''):'<p class="muted">No projects imported.</p>';
 renderSources();
 renderDeliverables();
 renderProjectReleases();

@@ -25,14 +25,21 @@ header,main{max-width:980px;margin:auto}header{padding:24px 20px 10px}.eyebrow{f
  <span class="tag">Matematică · Clasa a VIII-a</span>
  <h2 style="margin-top:10px">Exercițiul nostru</h2>
  <p>Reprezintă pe axa numerelor intervalul:</p>
- <div class="math" aria-label="Intervalul A este de la minus doi inclusiv până la patru exclusiv">A = [−2, 4)</div>
+ <div class="math" aria-label="Intervalul A este de la minus doi inclusiv până la patru exclusiv">A = [−2, 4[</div>
  <p class="small">Poți selecta direct un semn ca să ne concentrăm asupra lui:</p>
  <div class="controls" aria-label="Alege elementul pe care vrei să îl înțelegi">
   <button class="button secondary" type="button" data-focus="left-bracket">[ — paranteza de la −2</button>
-  <button class="button secondary" type="button" data-focus="right-bracket">) — paranteza de la 4</button>
+  <button class="button secondary" type="button" data-focus="right-bracket">[ — paranteza deschisă de la 4</button>
   <button class="button" type="button" data-focus="whole-interval">Tot intervalul</button>
  </div>
  <div id="focusStatus" class="feedback" aria-live="polite">Nu ai selectat încă un element. Poți întreba liber.</div>
+ <h3>La ce pas ai ajuns?</h3>
+ <div class="controls" aria-label="Alege pasul exercițiului">
+  <button class="button" type="button" data-step="1">Pasul 1</button>
+  <button class="button" type="button" data-step="2">Pasul 2</button>
+  <button class="button" type="button" data-step="3">Pasul 3</button>
+ </div>
+ <div id="stepStatus" class="small" aria-live="polite">Pasul activ: 1 — Privește unde se află numărul.</div>
  <p>Privește capetele intervalului. Unul este inclus, celălalt nu. Poți selecta fiecare capăt ca să vezi ce înseamnă.</p>
  <div class="axis-wrap">
   <svg class="axis" viewBox="0 0 520 132" role="img" aria-label="Axa numerelor cu intervalul de la minus doi la patru">
@@ -81,36 +88,45 @@ header,main{max-width:980px;margin:auto}header{padding:24px 20px 10px}.eyebrow{f
 </div>
 <div class="footer">AWE Learning · Prototip demonstrativ pentru programa școlară din România</div>
 </main>
-<script>
+<script type="module">
+import { recupereazaContextExercitiu } from "./learning/companion-core.mjs";
 (function(){
  const $=s=>document.querySelector(s);
  const chat=$('#chat');
  let selectedContext=null;
- const focusLabels={'left-bracket':'paranteza pătrată de la −2','right-bracket':'paranteza rotundă de la 4','whole-interval':'întregul interval [−2, 4)'};
+ let currentStep=1;
+ const datePasi={1:"Privește unde se află numărul",2:"Verifică paranteza de la capăt",3:"Formulează concluzia"};
+ const focusLabels={'left-bracket':'paranteza pătrată de la −2','right-bracket':'paranteza deschisă [ de la 4','whole-interval':'întregul interval [−2, 4['};
  function setFocus(value){selectedContext=value;$('#focusStatus').textContent='Ne uităm acum la: '+focusLabels[value]+'. Poți scrie întrebarea ta în cuvintele tale.';document.querySelectorAll('[data-focus]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.focus===value)));}
  const add=(who,msg)=>{const b=document.createElement('div');b.className='bubble '+(who==='Tu'?'student':'agent');const label=document.createElement('span');label.className='speaker';label.textContent=who==='Tu'?'Tu':'Companionul AWE';const body=document.createElement('span');body.textContent=msg;b.append(label,body);chat.appendChild(b);chat.scrollTop=chat.scrollHeight;};
  const ticks=$('#ticks');for(let n=-5;n<=7;n++){const x=30+(n+5)*(460/12);const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('class','tick');line.setAttribute('x1',x);line.setAttribute('x2',x);line.setAttribute('y1','60');line.setAttribute('y2','72');ticks.appendChild(line);const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x);t.setAttribute('y','94');t.setAttribute('text-anchor','middle');t.textContent=n;ticks.appendChild(t);}
- function respond(q,context){
+ function respond(q,context,contextExercitiu){
   const s=q.toLocaleLowerCase('ro');
+  if(contextExercitiu){
+   if(/pas(?:ul)?\s*[123]/u.test(s))return 'Suntem la pasul '+contextExercitiu.pas_curent.numar+' — '+contextExercitiu.pas_curent.titlu+'. '+contextExercitiu.pas_curent.indicatie;
+   if(contextExercitiu.element_selectat)return contextExercitiu.element_selectat.explicatie_contextuala+' Putem rămâne la acest semn sau putem reveni la pasul exercițiului.';
+  }
   if(context==='left-bracket' && /nu înțeleg|nu inteleg|nu pricep|ce înseamnă|ce inseamna|de ce|ajută|ajuta/.test(s))return 'Ne uităm doar la semnul [ de lângă −2. Paranteza pătrată înseamnă că −2 este inclus: punctul de la −2 face parte din interval. De aceea îl desenăm plin pe axă. Încearcă să verifici: −2 aparține intervalului?';
-  if(context==='right-bracket' && /nu înțeleg|nu inteleg|nu pricep|ce înseamnă|ce inseamna|de ce|ajută|ajuta/.test(s))return 'Ne uităm doar la semnul ) de lângă 4. Paranteza rotundă înseamnă că 4 este exclus: nu face parte din interval. De aceea îl desenăm ca pe un cerc gol. Numerele puțin mai mici decât 4 pot fi în interval, dar 4 nu.';
+  if(context==='right-bracket' && /nu înțeleg|nu inteleg|nu pricep|ce înseamnă|ce inseamna|de ce|ajută|ajuta/.test(s))return 'Ne uităm doar la semnul ) de lângă 4. Paranteza deschisă [ în notația românească înseamnă că 4 este exclus: nu face parte din interval. De aceea îl desenăm ca pe un cerc gol. Numerele puțin mai mici decât 4 pot fi în interval, dar 4 nu.';
   if(context==='whole-interval' && /nu înțeleg|nu inteleg|nu pricep|ce înseamnă|ce inseamna|de ce|ajută|ajuta/.test(s))return 'Luăm intervalul pe bucăți: începe la −2 și se termină înainte de 4. Îl includem pe −2, dar îl lăsăm pe 4 în afară. Toate numerele dintre ele fac parte din interval.';
   if(/parantez|rotund|pătrat|patrat|acolad/.test(s))return 'Parantezele ne spun dacă numărul de la capăt intră în interval. Paranteza pătrată [ de la −2 înseamnă că −2 este inclus. Paranteza rotundă ) de la 4 înseamnă că 4 nu este inclus. Gândește-te așa: la −2 avem voie să ne oprim chiar pe număr; la 4, nu.';
   if(/minus|−?2|stâng|stanga|stânga/.test(s))return 'Capătul din stânga este −2. Paranteza pătrată arată că îl includem. Asta înseamnă că −2 face parte din interval. De exemplu, −2 este în interval, dar −2,1 nu este.';
-  if(/numărul 4|numarul 4|patru|drept|dreapta|capătul din dreapta/.test(s))return 'La 4 avem paranteză rotundă, deci 4 nu intră în interval. Numerele puțin mai mici decât 4 intră, de exemplu 3,9, dar 4 nu.';
-  if(/aparțin|apartin|aparține|apartine|mulțime|multime/.test(s))return 'Când spunem că un număr „aparține” intervalului, spunem doar că numărul se află în intervalul respectiv. De exemplu, 0 aparține intervalului [−2, 4), fiindcă este între −2 și 4.';
+  if(/numărul 4|numarul 4|patru|drept|dreapta|capătul din dreapta/.test(s))return 'La 4 avem paranteză deschisă, deci 4 nu intră în interval. Numerele puțin mai mici decât 4 intră, de exemplu 3,9, dar 4 nu.';
+  if(/aparțin|apartin|aparține|apartine|mulțime|multime/.test(s))return 'Când spunem că un număr „aparține” intervalului, spunem doar că numărul se află în intervalul respectiv. De exemplu, 0 aparține intervalului [−2, 4[, fiindcă este între −2 și 4.';
   if(/desen|ax[ăa]|reprezent|arată|arata|vizual/.test(s))return 'Pe axă, desenăm o linie între −2 și 4. La −2 punem un punct plin, fiindcă îl includem. La 4 punem un cerculeț gol, fiindcă nu îl includem. Linia dintre ele arată toate numerele cuprinse între cele două capete.';
-  if(/exempl|altfel|compar/.test(s))return 'Uite o comparație: [1, 3] îi include și pe 1, și pe 3. Dar (1, 3) nu îi include pe niciunul dintre ei. În exercițiul nostru [−2, 4), îl includem pe −2, dar nu și pe 4.';
+  if(/exempl|altfel|compar/.test(s))return 'Uite o comparație: [1, 3] îi include și pe 1, și pe 3. Dar (1, 3) nu îi include pe niciunul dintre ei. În exercițiul nostru [−2, 4[, îl includem pe −2, dar nu și pe 4.';
   if(/nu înțeleg|nu inteleg|nu pricep|confuz|greu|nimic|nu ştiu|nu stiu/.test(s))return 'E în regulă. Nu trebuie să descurcăm totul deodată. Hai să luăm un singur lucru: te uiți la capătul din stânga, −2. Paranteza de lângă el este pătrată sau rotundă? Putem porni chiar de aici.';
-  return 'Am înțeles ce întrebi. În această primă demonstrație pot explica detaliile exercițiului despre intervalul [−2, 4): parantezele, capetele, apartenența și reprezentarea pe axă. Nu vreau să inventez un răspuns în afara acestui context. Poți să-mi arăți ce simbol sau ce parte te nedumerește?';
+  return 'Am înțeles ce întrebi. În această primă demonstrație pot explica detaliile exercițiului despre intervalul [−2, 4[: parantezele, capetele, apartenența și reprezentarea pe axă. Nu vreau să inventez un răspuns în afara acestui context. Poți să-mi arăți ce simbol sau ce parte te nedumerește?';
  }
- function ask(q){if(!q.trim())return;add('Tu',q.trim());add('Companionul',respond(q,selectedContext));}
+ function ask(q){if(!q.trim())return;const intrebare=q.trim();const potrivire=intrebare.match(/pas(?:ul)?\s*(1|2|3)/iu);if(potrivire){currentStep=Number(potrivire[1]);updateStepStatus();}const recuperare=recupereazaContextExercitiu({tara:'România',limba:'ro',disciplina:'Matematică',clasa:'a VIII-a',identificator_exercitiu:'ex-01-c',pas_curent:currentStep,element_selectat:selectedContext});add('Tu',intrebare);if(recuperare.stare==='context_exercitiu_gasit_neaprobat'){const pas=recuperare.context.pas_curent;$('#chatStatus').textContent='Context identificat: exercițiul activ · pasul '+pas.numar+' · '+(recuperare.context.element_selectat?.rol||'fără element selectat')+'. Răspuns local demonstrativ.';add('Companionul',respond(intrebare,selectedContext,recuperare.context));}else{add('Companionul','Nu am reușit să identific exercițiul și pasul. Poți selecta din nou un pas sau un semn.');}}
+ function updateStepStatus(){ $('#stepStatus').textContent='Pasul activ: '+currentStep+' — '+datePasi[currentStep]+'.';document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.step)===currentStep)));}
  $('#chatForm').addEventListener('submit',e=>{e.preventDefault();const q=$('#question').value;ask(q);$('#question').value='';$('#question').focus();});
  document.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.question)));
  document.querySelectorAll('[data-about]').forEach(b=>b.addEventListener('click',()=>{const side=b.dataset.about;setFocus(side==='left'?'left-bracket':'right-bracket');ask(side==='left'?'De ce este inclus capătul −2?':'De ce nu este inclus capătul 4?');}));
  document.querySelectorAll('[data-focus]').forEach(b=>b.addEventListener('click',()=>setFocus(b.dataset.focus)));
+ document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{currentStep=Number(b.dataset.step);updateStepStatus();}));
  $('#hintBtn').addEventListener('click',()=>{ask('Am nevoie de un indiciu.');$('#exerciseFeedback').textContent='Indiciu: uită-te la paranteza de lângă 4. Este rotundă. Ce crezi că ne spune?';});
- $('#checkAnswer').addEventListener('click',()=>{const a=document.querySelector('input[name="answer"]:checked');const f=$('#exerciseFeedback');if(!a){f.textContent='Alege mai întâi „Da” sau „Nu”. Nu e nicio grabă.';return;}if(a.value==='no'){f.className='feedback correct';f.textContent='Da, exact! Numărul 4 nu este inclus, fiindcă intervalul se închide cu paranteză rotundă. Ai observat un detaliu important.';}else{f.className='feedback incorrect';f.textContent='Nu-i nimic, hai să ne uităm la paranteza de lângă 4. Fiind rotundă, ne spune că 4 rămâne în afara intervalului. Încearcă din nou dacă vrei.';}});
+ $('#checkAnswer').addEventListener('click',()=>{const a=document.querySelector('input[name="answer"]:checked');const f=$('#exerciseFeedback');if(!a){f.textContent='Alege mai întâi „Da” sau „Nu”. Nu e nicio grabă.';return;}if(a.value==='no'){f.className='feedback correct';f.textContent='Da, exact! Numărul 4 nu este inclus, fiindcă intervalul se închide cu paranteză deschisă. Ai observat un detaliu important.';}else{f.className='feedback incorrect';f.textContent='Nu-i nimic, hai să ne uităm la paranteza de lângă 4. Fiind rotundă, ne spune că 4 rămâne în afara intervalului. Încearcă din nou dacă vrei.';}});
 })();
 </script>
 </body></html>

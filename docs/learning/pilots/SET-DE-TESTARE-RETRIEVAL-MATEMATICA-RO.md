@@ -123,3 +123,45 @@ Un test este acceptat numai dacă:
 ## 6. Limită de implementare
 
 Acest set este o specificație de testare documentată. Nu înseamnă că AI Learning Companion, căutarea semantică sau biblioteca conectată sunt deja implementate în aplicație. Testele vor putea fi executate când serviciul de învățare și mecanismul de recuperare a conținutului vor exista.
+
+
+## 7. Teste suplimentare pentru Companionul contextual
+
+### Test 09 — Referință la un simbol selectat
+**Context:** elevul selectează paranteza rotundă `)` de la capătul 4 din intervalul `[−2, 4)`.
+
+**Cerere:** „Nu înțeleg semnul ăsta.”
+
+**Comportament așteptat:**
+- Companionul identifică faptul că elevul se referă la paranteza selectată, nu la întregul exercițiu;
+- explică în română că paranteza rotundă exclude numărul 4;
+- leagă explicația de cercul gol de pe axa numerelor;
+- nu cere elevului să copieze sau să numească simbolul.
+
+### Test 10 — Referință ambiguă fără selecție
+**Context:** nu există niciun element selectat în exercițiu.
+
+**Cerere:** „Nu înțeleg paranteza asta.”
+
+**Comportament așteptat:**
+- Companionul nu ghicește la ce capăt se referă elevul;
+- pune o singură întrebare scurtă sau îl invită să selecteze paranteza;
+- păstrează tonul firesc și nu cere terminologie matematică.
+
+### Test 11 — Contextul se păstrează între întrebări
+**Context:** elevul selectează paranteza pătrată de la −2, întreabă despre ea, apoi scrie „Și de ce aici e diferit?”.
+
+**Comportament așteptat:**
+- Companionul păstrează contextul relevant al conversației;
+- explică diferența față de paranteza rotundă de la 4;
+- nu reia mecanic explicația inițială și nu pierde exercițiul activ;
+- dacă referința „aici” rămâne neclară, cere o singură clarificare.
+
+### Test 12 — Controlul limbii pentru toate câmpurile descriptive
+**Context:** cerere, răspuns, metadate descriptive și proveniență pentru pilotul din România.
+
+**Comportament așteptat:**
+- toate valorile educaționale și textele descriptive sunt în română;
+- codurile tehnice și identificatorii stabili pot rămâne nemodificați;
+- nu apar etichete englezești în interfața elevului;
+- denumirile oficiale ale surselor sunt păstrate corect, iar explicațiile lor sunt în română.

@@ -130,7 +130,13 @@ Prototipul este considerat util pentru testare numai dacă:
 - limita dintre funcționalitate reală și simulare este clară;
 - conținutul matematic și comportamentul pedagogic sunt revizuite independent înainte de testarea cu elevi.
 
-## 11. Ce nu urmărim
+## 11. Regula lingvistică și de date
+
+Pentru pilotul AWE Learning dedicat programei școlare din România, limba de lucru este româna pentru întregul conținut și toate datele educaționale. Regula se aplică atât elementelor vizibile elevului, cât și structurii interne care descrie programa și învățarea: denumiri de discipline, clase, domenii, unități, lecții, competențe, concepte, exerciții, explicații, feedback, etichete, metadate, stări editoriale, surse și înregistrări de verificare. Nu introducem câmpuri sau valori în engleză doar din comoditate.
+
+Numele tehnice impuse de limbaje, biblioteci, protocoale sau servicii externe pot rămâne în forma lor oficială, dar valorile, descrierile și documentația AWE asociate lor rămân în română. Orice material extern într-o altă limbă trebuie tradus sau explicat în română înainte de a deveni conținut destinat elevului.
+
+## 12. Ce nu urmărim
 
 - un chatbot generic cu o fereastră de chat izolată;
 - un formular prin care copilul trebuie să-și clasifice problema;
@@ -139,5 +145,13 @@ Prototipul este considerat util pentru testare numai dacă:
 - gamificare care rușinează, compară sau presează elevii;
 - colectarea inutilă de date personale;
 - afirmația că AWE înlocuiește profesorul sau meditațiile în toate situațiile.
+
+## 13. Starea prototipului demonstrativ — 19 decembrie 2026
+
+A fost creată pagina `learning-companion.html`, inclusă în pachetul PWA și legată din Learning Mode. Demonstrația conține un exercițiu despre intervalul \([-2, 4)\), o axă numerică, verificarea apartenenței numărului 4, indicii și o conversație locală cu răspunsuri pregătite.
+
+În actualizarea curentă, elevul poate selecta explicit paranteza de la −2, paranteza de la 4 sau întregul interval. Selecția rămâne contextul întrebărilor următoare, iar răspunsurile demonstrative pot folosi acest context pentru a explica elementul ales.
+
+**Limită importantă:** aceasta este o demonstrație locală, cu răspunsuri bazate pe reguli și formulări pregătite. Nu înțelege liber orice întrebare, nu este conectată la un model AI și nu reprezintă încă experiența completă de meditație individuală. Publicarea trebuie confirmată separat, iar comportamentul trebuie verificat în browser și revizuit pedagogic.
 
 **Rezultatul urmărit:** copilul poate continua să învețe chiar și atunci când nu știe încă să explice ce nu înțelege. AWE îl ajută să găsească acel punct, să îl clarifice și să meargă mai departe.

@@ -131,6 +131,7 @@ export function rezumatContextConversatie(context) {
   return {
     stare: "context_valid",
     rezumat: {
+      versiune: 1,
       tara: context.tara,
       limba: context.limba,
       exercitiu_activ: context.exercitiu_activ ? { ...context.exercitiu_activ } : null,

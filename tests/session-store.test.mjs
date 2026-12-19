@@ -29,7 +29,7 @@ test("sesiune 01 — creează token opac și păstrează numai contextul minim",
     store, now: () => 1_000_000, ttlMs: 120_000,
     tokenFactory: () => "a".repeat(48)
   });
-  const created = await api.creeaza(context());
+  const created = await api.creeaza(context(), "elev-1");
   assert.equal(created.stare, "sesiune_creata");
   assert.equal(created.token, "a".repeat(48));
   assert.equal(created.expira_la, 1_120_000);
@@ -48,12 +48,12 @@ test("sesiune 02 — rezolvă contextul și nu expune obiectul intern", async ()
   const api = creeazaManagerSesiuni({
     store, now: () => 10_000, tokenFactory: () => "b".repeat(48)
   });
-  const created = await api.creeaza(context());
-  const resolved = await api.rezolva(created.token);
+  const created = await api.creeaza(context(), "elev-1");
+  const resolved = await api.rezolva(created.token, "elev-1");
   assert.equal(resolved.stare, "sesiune_activa");
   assert.equal(resolved.context.pas_curent, 2);
   resolved.context.pas_curent = 99;
-  const again = await api.rezolva(created.token);
+  const again = await api.rezolva(created.token, "elev-1");
   assert.equal(again.context.pas_curent, 2);
 });
 
@@ -64,9 +64,9 @@ test("sesiune 03 — expiră la termenul absolut și șterge înregistrarea", as
     store, now: () => time, ttlMs: 60_000,
     tokenFactory: () => "c".repeat(48)
   });
-  const created = await api.creeaza(context());
+  const created = await api.creeaza(context(), "elev-1");
   time = created.expira_la;
-  assert.equal((await api.rezolva(created.token)).stare, "sesiune_expirata");
+  assert.equal((await api.rezolva(created.token, "elev-1")).stare, "sesiune_expirata");
   assert.equal(await store.read(created.token), null);
 });
 
@@ -75,7 +75,7 @@ test("sesiune 04 — respinge tokenuri invalide și contexte invalide", async ()
     store: creeazaStocMemoriePentruTeste(),
     tokenFactory: () => "d".repeat(48)
   });
-  assert.equal((await api.rezolva("token-scurt")).stare, "token_invalid");
+  assert.equal((await api.rezolva("token-scurt", "elev-1")).stare, "token_invalid");
   assert.equal((await api.creeaza({})).stare, "context_invalid");
 });
 
@@ -85,8 +85,8 @@ test("sesiune 05 — revocarea face sesiunea imediat inaccesibilă", async () =>
     tokenFactory: () => "e".repeat(48)
   });
   const created = await api.creeaza(context());
-  assert.equal((await api.revoca(created.token)).stare, "sesiune_revocata");
-  assert.equal((await api.rezolva(created.token)).stare, "sesiune_necunoscuta");
+  assert.equal((await api.revoca(created.token, "elev-1")).stare, "sesiune_revocata");
+  assert.equal((await api.rezolva(created.token, "elev-1")).stare, "sesiune_necunoscuta");
 });
 
 test("sesiune 06 — respinge durate nesigure și tokenuri cu format greșit", () => {
@@ -95,7 +95,7 @@ test("sesiune 06 — respinge durate nesigure și tokenuri cu format greșit", (
   const api = creeazaManagerSesiuni({
     store, tokenFactory: () => "token-prea-scurt"
   });
-  return api.creeaza(context()).then(result => {
+  return api.creeaza(context(), "elev-1").then(result => {
     assert.equal(result.stare, "token_invalid");
   });
 });

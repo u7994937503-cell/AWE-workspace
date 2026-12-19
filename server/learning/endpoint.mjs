@@ -27,6 +27,38 @@ function obiect(v) {
   return v !== null && typeof v === "object" && !Array.isArray(v);
 }
 
+async function citesteCorpLimitat(request, limita) {
+  const reader = request.body?.getReader();
+  if (!reader) return { text: "", preaMare: false };
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > limita) {
+        await reader.cancel();
+        return { text: null, preaMare: true };
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return { text: null, preaMare: false };
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  try {
+    return { text: new TextDecoder("utf-8", { fatal: true }).decode(bytes), preaMare: false };
+  } catch {
+    return { text: null, preaMare: false };
+  }
+}
+
 function cors(origin, allowedOrigins) {
   if (!origin || !allowedOrigins.has(origin)) return {};
   return {

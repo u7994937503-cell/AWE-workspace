@@ -1,0 +1,27 @@
+name: Teste AWE Learning
+
+on:
+  push:
+    paths:
+      - "learning/**"
+      - "tests/**"
+      - ".github/workflows/test.yml"
+  pull_request:
+    paths:
+      - "learning/**"
+      - "tests/**"
+      - ".github/workflows/test.yml"
+  workflow_dispatch:
+
+jobs:
+  teste-context:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descarcă repository-ul
+        uses: actions/checkout@v4
+      - name: Configurează Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Rulează testele automate
+        run: node --test tests/*.test.mjs

@@ -78,7 +78,12 @@ export function tranzitieContextConversatie(context, eveniment) {
       if (!id || !titlu) {
         return { stare: "subiect_invalid", context: copiaza(context) };
       }
-      if (next.subiect_activ) next.subiecte_suspendate.push(next.subiect_activ);
+      const subiectSuspendat = next.subiect_activ || (next.exercitiu_activ?.identificator
+        ? { identificator: next.exercitiu_activ.identificator, titlu: "Exercițiul activ" }
+        : null);
+      if (subiectSuspendat && !next.subiecte_suspendate.some(
+        x => x.identificator === subiectSuspendat.identificator
+      )) next.subiecte_suspendate.push(subiectSuspendat);
       next.subiect_activ = { identificator: id, titlu };
       next.selectie = null;
       next.ultima_intentie = "schimbare_subiect";

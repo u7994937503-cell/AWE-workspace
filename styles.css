@@ -294,3 +294,26 @@
 .operations-task-actions .button{padding:7px 9px;font-size:10px}
 @media(max-width:760px){.workspace-task-fields{grid-template-columns:1fr 1fr}.operations-task{align-items:flex-start}}
 @media(max-width:520px){.operations-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-task-fields{grid-template-columns:1fr}.operations-task{display:grid}.operations-task-actions{width:100%}.operations-task-actions .button{flex:1}}
+
+/* AWE 8.0.0 · Workspace Intelligence */
+.workspace-intelligence-panel{border-color:#cfdccf}
+.intel-ops-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 8px}
+.intel-ops-summary>div{display:grid;gap:4px;padding:11px;border:1px solid var(--line);border-radius:8px;background:#f8f6f0}
+.intel-ops-summary strong{font:600 22px Arial,sans-serif;color:var(--green)}
+.intel-ops-summary span{font:10px Arial,sans-serif;color:var(--muted)}
+.intel-method{margin:2px 0 12px}
+.intel-ops-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.intel-ops-grid h3{margin:4px 0 8px;color:var(--green);font:600 14px Arial,sans-serif}
+.intel-work-item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;margin:7px 0}
+.intel-work-item>div{display:grid;gap:4px;min-width:0}
+.intel-work-item strong{font:600 12px Arial,sans-serif;overflow-wrap:anywhere}
+.intel-work-item small{font:10px/1.45 Arial,sans-serif;color:var(--muted)}
+.intel-work-item ul{margin:3px 0 0;padding-left:17px;font:11px/1.5 Arial,sans-serif}
+.intel-work-item .button{flex:0 0 auto;padding:7px 9px;font-size:10px}
+.intel-work-item.waiting{border-left:3px solid #c39b60}
+.intel-insight-notes{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#f8f6f0;font:11px/1.5 Arial,sans-serif}
+.intel-insight-notes ul{margin:5px 0 0;padding-left:18px}
+.task-dependency-field{display:grid;gap:5px;margin:8px 0;font:11px Arial,sans-serif;color:var(--muted)}
+.task-dependency-field select{width:100%;min-height:90px;border:1px solid var(--line);border-radius:7px;padding:7px;background:#fff;color:var(--ink);font:11px Arial,sans-serif}
+.operations-waiting-note{color:#8a6030!important;font:11px Arial,sans-serif}
+@media(max-width:680px){.intel-ops-grid{grid-template-columns:1fr}.intel-ops-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -587,9 +587,10 @@ function openGuideSection(key){
  const targets={projects:'projectsPanel',sources:'projectSourcesPanel',brief:'projectBriefPanel',tasks:'projectTasksPanel',deliverables:'projectDeliverablesPanel',handoff:'aiHandoffPanel',releases:'projectReleasesPanel',overview:'workspaceControlCenter'};
  const target=$(targets[key]||'');
  if(!target){$('guideStatus').textContent='That workspace area is not available in this version.';return;}
- const advanced=target.classList.contains('guided-advanced');
+ const revealPanel=target.closest('.guided-advanced')||target;
+ const advanced=revealPanel.classList.contains('guided-advanced');
  if(advanced&&workspaceUIMode==='guided'){
-  target.classList.add('guided-reveal');
+  revealPanel.classList.add('guided-reveal');
   $('returnGuideBtn').hidden=false;
  }
  target.scrollIntoView({behavior:'smooth',block:'start'});

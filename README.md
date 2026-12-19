@@ -1,24 +1,25 @@
-# AWE 8.0.0 — Workspace Intelligence
+# AWE 9.0.0 — Workspace Automation
 
-A lightweight, local-first project workspace with explicit cross-project task dependencies and explainable operational analysis.
+A lightweight, local-first project workspace with opt-in, rule-based task completion automations.
 
 ## What's new
-- Workspace Intelligence shows tasks ready to advance, tasks waiting on dependencies, explicitly blocked work and overdue work.
-- Every recommendation is explainable from recorded status, priority, due date and dependency data; no opaque score or inferred relationship is used.
-- Tasks can explicitly depend on tasks in the same or another project, managed from the task editor.
-- A task cannot start or complete while its recorded prerequisites remain unfinished.
-- Circular dependencies are rejected. A prerequisite cannot be reopened or blocked while completed downstream work still depends on it.
-- Workspace Operations shows dependency waits and prevents invalid completion.
-- Import validation checks dependency references, uniqueness, graph cycles and completed-task consistency.
+- Configure rules that trigger when a task is completed.
+- Each rule can apply to one project or all projects.
+- A rule creates a follow-up task in the same project as the completed task, using a user-defined title, description and priority.
+- Use the `{task}` token in the follow-up title or description to insert the completed task's title.
+- Each rule runs at most once per source task, preventing duplicate follow-ups when a task is reopened and completed again.
+- Rules can be enabled or disabled at any time.
+- Automation-created tasks are clearly marked in their local activity history.
+- Rules run synchronously only when a user changes a task to Completed through AWE; no background jobs are used.
 
 ## Preserved and compatible
 - Existing local storage key remains `awe-workspace-v054`.
-- Workspace JSON remains version 1. The optional `dependsOn` task field defaults to an empty list when absent; no migration or re-import is required.
-- Existing projects, sources, notes, evidence maps, tasks, results, AI handoffs, deliverables, releases and histories remain intact.
-- Existing task workflows, evidence-gap safeguards, release snapshots, export and recovery behavior remain available.
+- Workspace JSON remains version 1. The optional `automationRules` collection defaults to empty when absent; no migration or re-import is required.
+- Existing projects, sources, notes, evidence maps, task dependencies, tasks, results, AI handoffs, deliverables, releases and histories remain intact.
+- Existing evidence safeguards, dependency checks, release snapshots, export and recovery behavior remain available.
 
 ## Privacy and hosting
-- All analysis and task operations run locally in the browser.
+- All rules execute locally in the browser.
 - No AI API, remote scripts, external fonts, telemetry, analytics, paid services or external uploads.
 - Workspace data remains in local browser storage and is not synchronized between devices.
-- Compatible with the existing installable PWA and offline shell.
+- Automations are explicit, visible, opt-in and disableable.

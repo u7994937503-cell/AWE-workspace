@@ -1,21 +1,21 @@
-# AWE 6.0.0 — Workspace Control Center
+# AWE 7.0.0 — Workspace Operations
 
-A lightweight, local-first project workspace with a unified, read-only overview across projects and their work.
+A lightweight, local-first project workspace with cross-project task operations.
 
 ## What's new
-- Workspace Control Center summarizes every project in one view.
-- Cross-project metrics show task workload, overdue/blocked items, deliverables and release activity.
-- Project cards show task completion, source counts, deliverable counts, release counts and the latest release.
-- Attention queue surfaces overdue tasks, blocked tasks, deliverables in review and releases awaiting approval, with direct navigation to the relevant project section.
-- Recent release activity is visible across the workspace.
-- The overview is derived from existing local records. It does not duplicate, move, or silently change project data.
-- Existing project-specific Dashboard, Intelligence, Actions and Workspace Overview remain available.
+- Workspace Operations creates tasks for any existing project from one shared panel.
+- A global task queue combines open, in-progress and blocked tasks across all projects.
+- Queue ordering prioritizes blocked work, overdue tasks, task priority and due dates.
+- Tasks can be started, completed, blocked or unblocked without switching project views.
+- Evidence-gap tasks retain their evidence requirement: they cannot be completed until a real document is linked and mapped to the relevant brief section.
+- Every task creation and status change is recorded in the owning project's activity history.
+- Existing project-specific task boards and editing tools remain available.
 
 ## Preserved and compatible
 - Existing local storage key remains `awe-workspace-v054`.
 - Workspace JSON remains version 1. No new required data fields or migration.
-- Existing projects, sources, notes, evidence maps, tasks, results, AI handoffs, deliverables, release snapshots and histories remain intact.
-- All existing export/import and recovery behavior remains unchanged.
+- Existing projects, sources, notes, evidence maps, tasks, results, AI handoffs, deliverables, releases and histories remain intact.
+- Existing import/export and recovery behavior remains unchanged.
 
 ## Privacy and hosting
 - All workspace operations run locally in the browser.

@@ -4,6 +4,9 @@
  * Materialele returnate păstrează explicit starea lor editorială.
  */
 
+import { material as lectieIntervale, cautaFragmente } from "./library/ro-mate-viii-intervale.mjs";
+import { recupereazaContextExercitiu as cautaContextExercitiu } from "./exercises/ro-mate-viii-intervale.mjs";
+
 const LIMBA_ACCEPTATA = "ro";
 const CONTEXTE_CUNOSCUTE = new Set([
   "left-bracket",
@@ -134,4 +137,23 @@ export function obtineStareaBibliotecii() {
     stare_editoriala: m.stare_editoriala,
     eligibil_pentru_publicare_elevi: m.eligibil_pentru_publicare_elevi
   }));
+}
+
+
+/**
+ * Leagă întrebarea elevului de exercițiul și pasul activ.
+ * Răspunsul complet nu este returnat prin această funcție.
+ */
+export function recupereazaContextExercitiu({
+  tara, limba, disciplina, clasa, identificator_exercitiu,
+  pas_curent = 1, element_selectat = null
+} = {}) {
+  const validare = recupereazaMateriale({ tara, limba, disciplina, clasa });
+  if (validare.stare !== "material_gasit_neaprobat") {
+    return { stare: "material_indisponibil", context: null };
+  }
+  return cautaContextExercitiu({
+    tara, limba, disciplina, clasa, identificator_exercitiu,
+    pas_curent, element_selectat
+  });
 }

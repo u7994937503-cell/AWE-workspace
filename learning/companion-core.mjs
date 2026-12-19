@@ -11,26 +11,17 @@ const CONTEXTE_CUNOSCUTE = new Set([
   "whole-interval"
 ]);
 
-const MATERIALE = [
-  {
-    id: "ro-mate-viii-intervale-lectie",
-    titlu: "Lecție: Intervale de numere reale",
-    disciplina: "Matematică",
-    clasa: "a VIII-a",
-    limba: "ro",
-    programa: "OMEN nr. 3393/2017",
-    concepte: [
-      "interval numeric",
-      "capăt inclus",
-      "capăt exclus",
-      "paranteză pătrată",
-      "paranteză rotundă",
-      "apartenența unui număr la un interval"
-    ],
-    stare_editoriala: "în curs de revizie",
-    eligibil_pentru_publicare_elevi: false
-  }
-];
+const MATERIALE = [{
+  id: lectieIntervale.identificator,
+  titlu: lectieIntervale.titlu,
+  disciplina: lectieIntervale.disciplina,
+  clasa: lectieIntervale.clasa,
+  limba: lectieIntervale.limba,
+  programa: lectieIntervale.programa.act_aprobare,
+  concepte: [...new Set(lectieIntervale.fragmente.flatMap(f => f.concepte))],
+  stare_editoriala: lectieIntervale.stare_editoriala,
+  eligibil_pentru_publicare_elevi: lectieIntervale.eligibil_pentru_publicare_elevi
+}];
 
 function textValabil(valoare, limita) {
   return typeof valoare === "string" && valoare.trim().length > 0 &&
@@ -117,6 +108,22 @@ export function recupereazaMateriale({ tara, limba, disciplina, clasa, programa 
   return {
     stare: potrivite.length ? "material_gasit_neaprobat" : "material_indisponibil",
     materiale: potrivite.map(m => ({ ...m, concepte: [...m.concepte] }))
+  };
+}
+
+/**
+ * Recuperează fragmentele relevante numai după validarea țării, limbii,
+ * disciplinei și clasei. Starea editorială însoțește fiecare fragment.
+ */
+export function recupereazaFragmente({ tara, limba, disciplina, clasa, intrebare, limita = 3 } = {}) {
+  const potrivire = recupereazaMateriale({ tara, limba, disciplina, clasa });
+  if (potrivire.stare !== "material_gasit_neaprobat") {
+    return { stare: "material_indisponibil", fragmente: [] };
+  }
+  const fragmente = cautaFragmente(intrebare, limita);
+  return {
+    stare: fragmente.length ? "fragmente_gasite_neaprobate" : "niciun_fragment_potrivit",
+    fragmente
   };
 }
 

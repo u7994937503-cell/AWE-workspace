@@ -53,3 +53,31 @@ Fiecare sesiune este legată la creare de un identificator intern stabil al prin
 - Autentificarea principalului este separată de tokenul sesiunii Learning. Endpointul apelează `authorize(request)`, apoi verifică tokenul pedagogic prin manager cu identificatorul principalului autentificat.
 
 Endpointul poate primi direct `sessionManager`; alternativa `resolveContext` rămâne posibilă doar dacă adaptorul implementat de host aplică aceeași verificare de proprietar.
+
+
+## Adaptor persistent criptat — implementat, neconectat la infrastructură
+
+Fișierul `server/learning/persistent-session-store.mjs` oferă un adaptor generic pentru managerul de sesiuni. Nu alege un furnizor de baze de date și nu conține credențiale.
+
+Interfața backend-ului:
+- `get(key)` — citește plicul criptat sau întoarce `null`;
+- `set(key, envelope, { ttlSeconds })` — salvează plicul și aplică TTL;
+- `delete(key)` — șterge înregistrarea.
+
+Protecții implementate:
+- cheia backend este derivată ca SHA-256 din token; tokenul nu este folosit direct drept cheie de stocare;
+- conținutul înregistrării este criptat cu AES-256-GCM;
+- fiecare scriere folosește un IV aleatoriu nou;
+- namespace-ul este autentificat ca date asociate criptării;
+- modificarea plicului sau cheia greșită duce la refuzul decriptării;
+- TTL-ul backend este calculat din expirarea absolută a sesiunii;
+- cheia AES este injectată de server și nu este inclusă în repository.
+
+**Limite rămase înainte de producție:**
+- adaptorul nu este încă legat de un backend real;
+- cheia AES trebuie furnizată dintr-un secret manager al hostului, cu rotație și procedură de recuperare;
+- backend-ul ales trebuie să ofere TTL real, protecție la acces și backup adecvat;
+- managerul actual folosește operații read/write separate; pentru concurență în producție trebuie adăugată o operație atomică/compare-and-set sau tranzacții, pentru a preveni actualizări concurente pierdute și coliziuni rare la creare;
+- trebuie testate restaurarea backupului, ștergerea automată și comportamentul la indisponibilitatea backendului.
+
+Testele adaptorului verifică criptarea, IV-ul nou, TTL, derivarea cheii, integritatea plicului și izolarea namespace-ului. Trecerea lor nu înseamnă că există deja o bază de date conectată sau un serviciu activ pentru elevi.

@@ -119,8 +119,7 @@ export function creeazaEndpointInvatare({
     }
 
     if (typeof authorize !== "function" || typeof rateLimit !== "function" ||
-        typeof resolveContext !== "function" || !generator ||
-        typeof generator.genereaza !== "function") {
+        typeof resolveContext !== "function") {
       return json({ stare: "serviciu_neconfigurat" }, 503, corsHeaders);
     }
 
@@ -200,6 +199,10 @@ export function creeazaEndpointInvatare({
     }
     if (!aprobat) {
       return json({ stare: "material_in_revizie" }, 503, corsHeaders);
+    }
+
+    if (!generator || typeof generator.genereaza !== "function") {
+      return json({ stare: "serviciu_neconfigurat" }, 503, corsHeaders);
     }
 
     let rezultat;

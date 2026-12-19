@@ -20,7 +20,7 @@ for(const item of deliverables){if(!item||!item.id||deliverableIds.has(item.id)|
 const releases=d.releases===undefined?[]:d.releases;if(!Array.isArray(releases)||releases.length>500)fail('Invalid project releases collection.');
 const releaseIds=new Set();const releaseStatuses=['draft','review','approved','published'];
 for(const release of releases){
- if(!release||!release.id||releaseIds.has(release.id)||!pids.has(release.projectId)||!String(release.title||'').trim()||!String(release.versionLabel||'').trim()||!releaseStatuses.includes(release.status)||!release.snapshot||typeof release.snapshot!=='object'||!Array.isArray(release.snapshot.deliverables)||!Array.isArray(release.history||[]))fail('Invalid project release record.');
+ if(!release||!release.id||releaseIds.has(release.id)||!pids.has(release.projectId)||!String(release.title||'').trim()||!String(release.versionLabel||'').trim()||!releaseStatuses.includes(release.status)||!release.snapshot||typeof release.snapshot!=='object'||!Array.isArray(release.snapshot.deliverables)||!Array.isArray(release.history))fail('Invalid project release record.');
  releaseIds.add(release.id);
  if(release.snapshot.deliverables.length>200||release.history.length>100||release.history.some(h=>!h||typeof h.status!=='string'||typeof h.at!=='string'))fail('Invalid project release history or snapshot.');
  for(const item of release.snapshot.deliverables){
@@ -484,20 +484,36 @@ function transitionProjectRelease(id,nextStatus){
  const release=(workspace.releases||[]).find(item=>item.id===id&&item.projectId===activeProjectId);if(!release)return;
  const allowed={draft:'review',review:'approved',approved:'published'};
  if(allowed[release.status]!==nextStatus)return;
- const now=new Date().toISOString();release.status=nextStatus;release.updatedAt=now;release.history=Array.isArray(release.history)?release.history:[];release.history.push({status:nextStatus,at:now,summary:'Release moved to '+releaseStatusLabel(nextStatus)+'.'});release.history=release.history.slice(-100);
- workspace.events.push({id:'event-'+Date.now(),projectId:release.projectId,type:'project-release-status',createdAt:now,summary:'Project release '+release.versionLabel+' moved to '+releaseStatusLabel(nextStatus)+'.'});
- try{save();render();$('releaseStatus').textContent='Release status updated: '+releaseStatusLabel(nextStatus)+'.';}catch(error){$('releaseStatus').textContent='Release status could not be saved: '+String(error&&error.message||error);}
+ const previousStatus=release.status,previousUpdatedAt=release.updatedAt,previousHistory=(release.history||[]).slice(),now=new Date().toISOString();
+ release.status=nextStatus;release.updatedAt=now;release.history=[...previousHistory,{status:nextStatus,at:now,summary:'Release moved to '+releaseStatusLabel(nextStatus)+'.'}].slice(-100);
+ const event={id:'event-'+Date.now(),projectId:release.projectId,type:'project-release-status',createdAt:now,summary:'Project release '+release.versionLabel+' moved to '+releaseStatusLabel(nextStatus)+'.'};
+ workspace.events.push(event);
+ try{save();render();$('releaseStatus').textContent='Release status updated: '+releaseStatusLabel(nextStatus)+'.';}
+ catch(error){release.status=previousStatus;release.updatedAt=previousUpdatedAt;release.history=previousHistory;workspace.events=workspace.events.filter(item=>item!==event);$('releaseStatus').textContent='Release status could not be saved: '+String(error&&error.message||error);}
 }
 function exportProjectRelease(id){
  const release=(workspace.releases||[]).find(item=>item.id===id&&item.projectId===activeProjectId);if(!release)return;
  const snap=release.snapshot||{},brief=snap.brief||{},items=snap.deliverables||[];
- const lines=['# '+release.title,'','- Project: '+(snap.projectName||''),'- Release: '+release.versionLabel,'- Status: '+releaseStatusLabel(release.status),'- Created: '+release.createdAt,'- Snapshot captured: '+(snap.capturedAt||''),'','## Release notes','',release.notes||'No release notes provided.','','## Project brief','',...Object.entries({'Brief title':brief.title,'Intended outcome':brief.outcome,'Audience':brief.audience,'Constraints':brief.constraints,'Success criteria':brief.successCriteria}).map(([label,value])=>'### '+label+'\n'+(value||'[Not provided]')),'','## Project plan','',...(snap.plan||[]).map((step,index)=>(index+1)+'. '+step),'','## Included deliverables',''];
- for(const item of items){lines.push('### '+item.title,'','- Type: '+deliverableLabel(item.kind),'- Captured status: '+deliverableStatusLabel(item.status),'- Deliverable version: '+item.version,'','#### Content','',item.content,'','#### Supporting documents','',...(item.sourceRefs||[]).map(ref=>'- '+ref.title+' ('+ref.filename+')'),...(!(item.sourceRefs||[]).length?['- None recorded']:[]),'','#### Related tasks','',...(item.tasks||[]).map(task=>'- '+task.title+' — '+task.status+' · '+task.priority),...(!(item.tasks||[]).length?['- None recorded']:[]),'');}
- lines.push('## Release history','',...(release.history||[]).map(entry=>'- '+releaseStatusLabel(entry.status)+' · '+entry.at+' · '+(entry.summary||'')),'','---','This release pack is a local export of the immutable AWE snapshot. Publishing status records the user's declaration; AWE does not upload or publish content externally.','');
+ const lines=[];
+ lines.push('# '+release.title,'','- Project: '+(snap.projectName||''),'- Release: '+release.versionLabel,'- Status: '+releaseStatusLabel(release.status),'- Created: '+release.createdAt,'- Snapshot captured: '+(snap.capturedAt||''),'','## Release notes','',release.notes||'No release notes provided.','','## Project brief','');
+ const briefRows=[['Brief title',brief.title],['Intended outcome',brief.outcome],['Audience',brief.audience],['Constraints',brief.constraints],['Success criteria',brief.successCriteria]];
+ for(const row of briefRows)lines.push('### '+row[0],row[1]||'[Not provided]','');
+ lines.push('## Project plan','');
+ (snap.plan||[]).forEach((step,index)=>lines.push((index+1)+'. '+step));
+ lines.push('','## Included deliverables','');
+ for(const item of items){
+  lines.push('### '+item.title,'','- Type: '+deliverableLabel(item.kind),'- Captured status: '+deliverableStatusLabel(item.status),'- Deliverable version: '+item.version,'','#### Content','',item.content,'','#### Supporting documents','');
+  if((item.sourceRefs||[]).length){for(const ref of item.sourceRefs)lines.push('- '+ref.title+' ('+ref.filename+')');}else lines.push('- None recorded');
+  lines.push('','#### Related tasks','');
+  if((item.tasks||[]).length){for(const task of item.tasks)lines.push('- '+task.title+' — '+task.status+' · '+task.priority);}else lines.push('- None recorded');
+  lines.push('');
+ }
+ lines.push('## Release history','');
+ for(const entry of release.history||[])lines.push('- '+releaseStatusLabel(entry.status)+' · '+entry.at+' · '+(entry.summary||''));
+ lines.push('','---',"This release pack is a local export of the immutable AWE snapshot. Publishing status records the user's declaration; AWE does not upload or publish content externally.",'');
  const filename=(release.versionLabel+'-'+release.title).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'awe-release-pack';
  const blob=new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename+'.md';a.click();URL.revokeObjectURL(url);
 }
-
 function readDeliverableForm(form){const data=new FormData(form);const checked=name=>Array.from(form.querySelectorAll('input[name="'+name+'"]:checked')).map(x=>x.value);return {title:String(data.get('title')||'').trim(),kind:String(data.get('kind')||'other'),status:String(data.get('status')||'draft'),content:String(data.get('content')||''),sourceIds:checked('sourceIds'),taskIds:checked('taskIds')};}
 function createDeliverable(event){
  event.preventDefault();const project=workspace.projects.find(x=>x.id===activeProjectId),form=event.currentTarget;if(!project)return;

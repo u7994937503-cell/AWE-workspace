@@ -57,6 +57,18 @@ function runIntegrityCheck(){
  const taskMap=new Map(tasks.map(t=>[t.id,t]));
  for(const item of deliverables){if(!projectMap.has(item.projectId))issues.push('Deliverable “'+(item.title||item.id)+'” points to a missing project.');for(const id of item.sourceIds||[]){used.add(id);const source=sourceMap.get(id);if(!source)issues.push('Deliverable “'+item.title+'” references a missing source: '+id+'.');else if(source.projectId!==item.projectId||source.type!=='document')issues.push('Deliverable “'+item.title+'” references a source that is not a document in this project.');}for(const id of item.taskIds||[]){const task=taskMap.get(id);if(!task)issues.push('Deliverable “'+item.title+'” references a missing task: '+id+'.');else if(task.projectId!==item.projectId)issues.push('Deliverable “'+item.title+'” references a task from another project.');}}
 
+
+ for(const release of (workspace.releases||[])){
+  if(!projectMap.has(release.projectId))issues.push('Project release “'+(release.title||release.id)+'” points to a missing project.');
+  for(const item of release.snapshot?.deliverables||[]){
+   for(const ref of item.sourceRefs||[]){
+    used.add(ref.id);
+    const source=sourceMap.get(ref.id);
+    if(!source)issues.push('Project release “'+release.title+'” has a missing snapshot source: '+ref.id+'.');
+    else if(source.projectId!==release.projectId||source.type!=='document')issues.push('Project release “'+release.title+'” has a snapshot source outside its project or not a document: '+(source.title||ref.id)+'.');
+   }
+  }
+ }
  const unused=sources.filter(s=>!used.has(s.id));if(unused.length)info.push(unused.length+' source(s) are not currently linked to a brief or saved workflow result: '+unused.map(s=>s.title||s.filename||s.id).join(', ')+'. They remain available and have not been changed.');
  $('integrityReport').innerHTML='<div class="integrity-summary"><strong>'+issues.length+' issue(s) found</strong><span class="small">'+projects.length+' projects · '+sources.length+' sources · '+results.length+' results · '+tasks.length+' tasks</span></div>'+(issues.length?'<div class="integrity-issues">'+issues.map(x=>'<div class="integrity-issue">'+esc(x)+'</div>').join('')+'</div>':'<p class="integrity-clean">No broken project, source or workflow references were detected.</p>')+(info.length?'<div class="integrity-info">'+info.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'<p class="small">Every saved source is linked to at least one brief or workflow record.</p>')+'<p class="small">Read-only check. No workspace data was changed.</p>';
 }

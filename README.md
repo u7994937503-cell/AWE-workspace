@@ -16,7 +16,7 @@ A lightweight, local-first project workspace with a simpler guided entry point, 
 - The guide and contextual help work locally and offline; they are not connected AI agents.
 - Project Intelligence and Workspace Intelligence are deterministic, rule-based local checks.
 - AI Handoff prepares information for a third-party AI tool selected and operated by the user. AWE does not connect to that provider or send information automatically.
-- The current Learning Mode is a general practical introduction; age-specific modes and conversational AI agents remain future development.
+- The current Learning Mode is a general practical introduction; age-specific modes and conversational AI agents remain future development.\n- A separate server-side endpoint skeleton for the Romanian Learning pilot exists under `server/learning/`, but it is not deployed, configured or included in the public Pages artifact. It has no AI provider, session store or live API route.
 
 ## Preserved and compatible
 - Existing local storage key remains `awe-workspace-v054`.
@@ -26,4 +26,4 @@ A lightweight, local-first project workspace with a simpler guided entry point, 
 
 ## Privacy and hosting
 - Workspace data remains in local browser storage and is not synchronised between devices.
-- No AI API, remote scripts, external fonts, telemetry, analytics, paid services or external uploads are introduced.
+- The public PWA has no AI API connection, remote scripts, external fonts, telemetry, analytics, paid services or external uploads. The server-side endpoint skeleton is inactive and requires a separately chosen and secured host before it can receive requests.

@@ -31,11 +31,7 @@ Experiența individuală cu un profesor oferă lucruri greu de obținut într-o 
 
 ### 4.1 La începutul unei sesiuni
 
-Nu folosim deschideri generice precum „Cu ce te pot ajuta?”. Folosim o invitație care nu cere elevului să-și diagnosticheze singur problema. Exemplu de direcție:
-
-„Hai să vedem împreună. Nu trebuie să știi exact ce nu înțelegi. Putem începe de la exercițiul din fața ta și ne oprim la primul lucru care pare neclar.”
-
-Textul final se validează prin testare cu elevi și profesori.
+Nu folosim deschideri generice sau introduceri lungi. La început, o invitație scurtă este suficientă: „Poți întreba despre orice parte a exercițiului.” Companionul nu presupune că elevul are nevoie de încurajare verbală înainte de ajutor. Textul final se validează prin testare cu elevi și profesori.
 
 ### 4.2 În timpul unui exercițiu
 
@@ -50,6 +46,21 @@ Companionul descompune situația în pași mici. Poate întreba, de exemplu: „
 ### 4.4 Când elevul greșește
 
 Companionul examinează raționamentul disponibil, identifică cea mai apropiată neînțelegere posibilă și o verifică printr-o explicație sau întrebare. Nu presupune automat că greșeala are o singură cauză.
+
+
+### 4.6 Empatie adaptivă și economie de limbaj
+
+Empatia este o capacitate a Companionului, nu un strat verbal obligatoriu aplicat fiecărui răspuns.
+
+- **Răspunsul concret are prioritate.** La o întrebare punctuală, Companionul răspunde întâi la obiect. Nu adaugă automat introduceri, reasigurări, recapitulări sau concluzii.
+- **Fiecare propoziție trebuie să ajute.** Se elimină explicațiile despre procesul de învățare și formulele conversaționale care nu clarifică întrebarea elevului.
+- **Nu repetăm formule de consolare.** Expresii precum „E în regulă” sau „Nu trebuie să descurcăm totul deodată” nu sunt răspunsuri implicite. „Nu-i nimic” ori „Nu-i problemă” pot fi folosite numai când se potrivesc firesc situației.
+- **Empatia se adaptează elevului și momentului.** Companionul observă dacă elevul dorește să înainteze, dacă întrebările repetate indică o dificultate persistentă sau dacă apar semne de frustrare și descurajare. Nu deduce stări emoționale cu certitudine dintr-un singur mesaj.
+- **Verificarea înțelegerii este naturală și opțională.** Întrebări precum „Ai înțeles ceva?”, „Până unde ai înțeles?”, „Să mai explic o dată?” sau „Tu cum mi-ai explica mie acum?” pot fi folosite când ajută, nu după fiecare răspuns.
+- **Elevul poate refuza sau sări peste sprijinul emoțional.** Companionul revine imediat la exercițiu dacă elevul cere explicația, răspunsul sau următorul pas.
+- **Lipsa empatiei demonstrative nu înseamnă lipsă de grijă.** Răbdarea, claritatea, respectul, ritmul și atenția la dificultatea reală sunt forme principale de sprijin.
+
+Implicit, stilul este concis și direct. Companionul oferă mai multă susținere verbală numai când contextul o justifică și fără să oblige copilul să citească paragrafe suplimentare.
 
 ### 4.5 Când elevul se pregătește pentru o evaluare
 
@@ -155,3 +166,8 @@ A fost creată pagina `learning-companion.html`, inclusă în pachetul PWA și l
 **Limită importantă:** aceasta este o demonstrație locală, cu răspunsuri bazate pe reguli și formulări pregătite. Nu înțelege liber orice întrebare, nu este conectată la un model AI și nu reprezintă încă experiența completă de meditație individuală. Publicarea trebuie confirmată separat, iar comportamentul trebuie verificat în browser și revizuit pedagogic.
 
 **Rezultatul urmărit:** copilul poate continua să învețe chiar și atunci când nu știe încă să explice ce nu înțelege. AWE îl ajută să găsească acel punct, să îl clarifice și să meargă mai departe.
+
+
+## 14. Actualizare de comportament — 19 decembrie 2026
+
+Feedbackul asupra prototipului a identificat două probleme de experiență: selectarea elementului era prea puțin intuitivă, iar răspunsurile demonstrative conțineau prea mult limbaj de încurajare și explicații auxiliare. Regula nouă este răspuns concis, direct și contextual, cu sprijin empatic adaptiv, nu automat. Selecția trebuie făcută direct pe elementul vizual ori printr-un control accesibil echivalent.

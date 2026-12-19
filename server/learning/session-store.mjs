@@ -140,6 +140,35 @@ export function creeazaManagerSesiuni({
       return { stare: "sesiune_activa", context: copiaza(inregistrare.context) };
     },
 
+    async actualizeaza(token, ownerId, context) {
+      if (typeof token !== "string" || !TOKEN_PATTERN.test(token)) {
+        return { stare: "token_invalid" };
+      }
+      if (typeof ownerId !== "string" || !ownerId.trim() || ownerId.length > 200) {
+        return { stare: "proprietar_invalid" };
+      }
+      const validare = rezumatContextConversatie(context);
+      if (validare.stare !== "context_valid") return { stare: "context_invalid" };
+      try {
+        const inregistrare = await store.read(token);
+        if (!obiect(inregistrare) || inregistrare.versiune !== 1 ||
+            inregistrare.proprietar_id !== ownerId) {
+          return { stare: "sesiune_necunoscuta" };
+        }
+        if (!Number.isFinite(inregistrare.expira_la) || now() >= inregistrare.expira_la) {
+          await store.remove(token);
+          return { stare: "sesiune_expirata" };
+        }
+        await store.write(token, {
+          ...inregistrare,
+          context: copiaza(validare.rezumat)
+        });
+        return { stare: "sesiune_actualizata", expira_la: inregistrare.expira_la };
+      } catch {
+        return { stare: "stocare_indisponibila" };
+      }
+    },
+
     async revoca(token, ownerId) {
       if (typeof token !== "string" || !TOKEN_PATTERN.test(token)) {
         return { stare: "token_invalid" };

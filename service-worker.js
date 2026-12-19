@@ -1,4 +1,4 @@
-const CACHE_NAME = "awe-pwa-1020-shell-v36";
+const CACHE_NAME = "awe-pwa-1020-shell-v37";
 const APP_SHELL = [
   "./index.html",
   "./learning-companion.html",

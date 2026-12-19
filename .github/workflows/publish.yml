@@ -3,6 +3,15 @@ name: Publish AWE PWA
 on:
   push:
     branches: ["main"]
+    paths:
+      - "index.html"
+      - "app.js"
+      - "styles.css"
+      - "pwa.js"
+      - "service-worker.js"
+      - "learning-companion.html"
+      - "learning/**"
+      - "awe-package.part*"
   workflow_dispatch:
 
 permissions:

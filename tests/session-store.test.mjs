@@ -15,15 +15,7 @@ const context = () => creeazaContextConversatie({
   pas_curent: 2,
   element_selectat: "right-bracket"
 });
-
-function manager({ now = () => 1_000_000, token = "a".repeat(48), ttlMs = 120_000 } = {}) {
-  return {
-    store: creeazaStocMemoriePentruTeste(),
-    api: null
-  };
-}
-
-test("sesiune 01 — creează token opac și păstrează numai contextul minim", async () => {
+\ntest("sesiune 01 — creează token opac și păstrează numai contextul minim", async () => {
   const store = creeazaStocMemoriePentruTeste();
   const api = creeazaManagerSesiuni({
     store, now: () => 1_000_000, ttlMs: 120_000,
@@ -76,7 +68,7 @@ test("sesiune 04 — respinge tokenuri invalide și contexte invalide", async ()
     tokenFactory: () => "d".repeat(48)
   });
   assert.equal((await api.rezolva("token-scurt", "elev-1")).stare, "token_invalid");
-  assert.equal((await api.creeaza({})).stare, "context_invalid");
+  assert.equal((await api.creeaza({}, "elev-1")).stare, "context_invalid");
 });
 
 test("sesiune 05 — revocarea face sesiunea imediat inaccesibilă", async () => {
@@ -84,7 +76,7 @@ test("sesiune 05 — revocarea face sesiunea imediat inaccesibilă", async () =>
     store: creeazaStocMemoriePentruTeste(),
     tokenFactory: () => "e".repeat(48)
   });
-  const created = await api.creeaza(context());
+  const created = await api.creeaza(context(), "elev-1");
   assert.equal((await api.revoca(created.token, "elev-1")).stare, "sesiune_revocata");
   assert.equal((await api.rezolva(created.token, "elev-1")).stare, "sesiune_necunoscuta");
 });
@@ -98,4 +90,16 @@ test("sesiune 06 — respinge durate nesigure și tokenuri cu format greșit", (
   return api.creeaza(context(), "elev-1").then(result => {
     assert.equal(result.stare, "token_invalid");
   });
+});
+
+
+test("sesiune 07 — un alt elev nu poate citi sau revoca sesiunea", async () => {
+  const api = creeazaManagerSesiuni({
+    store: creeazaStocMemoriePentruTeste(),
+    tokenFactory: () => "h".repeat(48)
+  });
+  const created = await api.creeaza(context(), "elev-proprietar");
+  assert.equal((await api.rezolva(created.token, "alt-elev")).stare, "sesiune_necunoscuta");
+  assert.equal((await api.revoca(created.token, "alt-elev")).stare, "sesiune_necunoscuta");
+  assert.equal((await api.rezolva(created.token, "elev-proprietar")).stare, "sesiune_activa");
 });

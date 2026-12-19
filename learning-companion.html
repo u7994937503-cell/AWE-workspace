@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183d32">
+<meta name="description" content="Prototip AWE Learning: exercițiu de matematică și ajutor contextual în limba română.">
+<title>AWE Learning — Învățăm împreună</title>
+<style>
+:root{--ink:#243a32;--muted:#68776f;--green:#315f4c;--paper:#f4f1e9;--panel:#fffdf8;--line:#e4e0d6;--pale:#eaf0e9;--purple:#6b568e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Georgia,serif}
+header,main{max-width:980px;margin:auto}header{padding:24px 20px 10px}.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:1.8px;color:var(--green)}h1{font-size:clamp(28px,5vw,40px);font-weight:500;line-height:1.12;margin:8px 0}h2{font-size:21px;font-weight:500;margin:0 0 8px}h3{font-size:17px;font-weight:500;margin:0 0 8px}p{margin:6px 0;color:var(--muted)}main{padding:10px 20px 40px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 2px 8px #273c3010}.wide{grid-column:1/-1}.tag{display:inline-block;background:var(--pale);color:var(--green);border-radius:20px;padding:4px 10px;font:11px Arial,sans-serif}.notice{background:#f4efe4;border:1px solid #e8ddc8;border-radius:10px;padding:11px 13px;font:12px/1.5 Arial,sans-serif;color:#67563c;margin:12px 0}.math{font:20px/1.6 Georgia,serif;text-align:center;padding:12px;background:#f8f6f0;border-radius:10px;margin:12px 0}.axis-wrap{padding:10px 0}.axis{width:100%;height:auto;display:block;touch-action:manipulation}.axis text{font:13px Arial,sans-serif;fill:var(--ink)}.axis .line{stroke:#53645b;stroke-width:2}.axis .tick{stroke:#7d8b82;stroke-width:1.5}.axis .interval{stroke:var(--green);stroke-width:7;stroke-linecap:round}.axis .endpoint{fill:var(--panel);stroke:var(--green);stroke-width:3}.axis .endpoint.closed{fill:var(--green)}.axis .focus{stroke:var(--purple);stroke-width:3;fill:#f1ebf8}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.button{border:0;border-radius:8px;padding:10px 13px;background:#e8ede7;color:var(--ink);font:600 13px Arial,sans-serif;cursor:pointer}.button.primary{background:var(--green);color:white}.button.secondary{background:#eee9f4;color:#4d3c69}.button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #8a75aa;outline-offset:2px}.choice{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff}.choice input{accent-color:var(--green)}.choices{display:flex;flex-wrap:wrap;gap:8px}.small{font:12px/1.5 Arial,sans-serif;color:var(--muted)}.chat{display:flex;flex-direction:column;gap:10px;min-height:320px;max-height:490px;overflow:auto;padding:4px 2px 10px}.bubble{max-width:94%;padding:11px 13px;border-radius:13px;font-size:15px;white-space:pre-wrap}.bubble.agent{background:#edf2eb;border:1px solid #dfe8df;align-self:flex-start}.bubble.student{background:#eee9f4;border:1px solid #e1d8eb;align-self:flex-end}.speaker{display:block;font:700 10px Arial,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}.chat-form{display:grid;gap:8px;margin-top:12px}.chat-form textarea{width:100%;min-height:76px;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:11px;font:14px/1.5 Arial,sans-serif;color:var(--ink);background:white}.quick{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.quick .button{font-weight:500;font-size:12px}.feedback{padding:10px 12px;border-radius:9px;background:#f6f3eb;margin-top:10px;font:13px/1.5 Arial,sans-serif}.correct{background:#edf4ed;color:#315f4c}.incorrect{background:#f7eee8;color:#81533b}.footer{margin-top:18px;text-align:center;font:11px Arial,sans-serif;color:var(--muted)}a{color:var(--green)}@media(max-width:720px){.layout{grid-template-columns:1fr}.wide{grid-column:auto}header{padding:20px 14px 8px}main{padding:8px 12px 28px}.panel{padding:15px}.chat{min-height:220px;max-height:380px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">AWE LEARNING · PROTOTIP DE ÎNVĂȚARE</div>
+ <h1>Hai să deslușim împreună. 💛</h1>
+ <p>Nu trebuie să știi exact ce nu înțelegi. Putem începe chiar de aici și ne oprim la orice pas care pare încurcat.</p>
+ <div class="notice"><strong>Despre această demonstrație:</strong> Companionul folosește răspunsuri locale, pregătite pentru acest exercițiu. Nu este încă un agent AI conectat și nu trimite conversația nicăieri.</div>
+</header>
+<main>
+<div class="layout">
+<section class="panel">
+ <span class="tag">Matematică · Clasa a VIII-a</span>
+ <h2 style="margin-top:10px">Exercițiul nostru</h2>
+ <p>Reprezintă pe axa numerelor intervalul:</p>
+ <div class="math">A = [−2, 4)</div>
+ <p>Privește capetele intervalului. Unul este inclus, celălalt nu. Poți selecta fiecare capăt ca să vezi ce înseamnă.</p>
+ <div class="axis-wrap">
+  <svg class="axis" viewBox="0 0 520 132" role="img" aria-label="Axa numerelor cu intervalul de la minus doi la patru">
+   <line class="line" x1="30" y1="66" x2="490" y2="66"/>
+   <line class="interval" x1="145" y1="66" x2="375" y2="66"/>
+   <g id="ticks"></g>
+   <circle id="leftPoint" class="endpoint closed" cx="145" cy="66" r="8"/>
+   <circle id="rightPoint" class="endpoint" cx="375" cy="66" r="8"/>
+  </svg>
+ </div>
+ <div class="controls">
+  <button class="button secondary" type="button" data-about="left">Întreabă despre −2</button>
+  <button class="button secondary" type="button" data-about="right">Întreabă despre 4</button>
+ </div>
+ <h3>Verificăm ce ai înțeles</h3>
+ <p class="small">Numărul 4 face parte din interval?</p>
+ <div class="choices" role="group" aria-label="Alege dacă numărul 4 aparține intervalului">
+  <label class="choice"><input type="radio" name="answer" value="yes"> Da</label>
+  <label class="choice"><input type="radio" name="answer" value="no"> Nu</label>
+ </div>
+ <div class="controls"><button id="checkAnswer" class="button primary" type="button">Verificăm împreună</button><button id="hintBtn" class="button" type="button">Am nevoie de un indiciu</button></div>
+ <div id="exerciseFeedback" class="feedback" aria-live="polite">Poți încerca singur sau poți întreba Companionul despre orice semn, cuvânt ori pas.</div>
+</section>
+<section class="panel">
+ <h2>Putem vorbi despre orice pas</h2>
+ <p>Scrie așa cum îți vine. Nu trebuie să folosești cuvinte matematice speciale.</p>
+ <div id="chat" class="chat" aria-live="polite" aria-label="Conversația cu Companionul">
+  <div class="bubble agent"><span class="speaker">Companionul AWE</span>Hai să vedem împreună. Ceva nu e clar? E în regulă. Putem începe cu o paranteză, cu un semn sau chiar cu enunțul. Nu ne grăbim.</div>
+ </div>
+ <div class="quick">
+  <button class="button" type="button" data-question="De ce sunt parantezele diferite?">De ce sunt parantezele diferite?</button>
+  <button class="button" type="button" data-question="Ce înseamnă că un număr aparține intervalului?">Ce înseamnă „aparține”?</button>
+  <button class="button" type="button" data-question="Arată-mi altfel, cu un exemplu.">Arată-mi altfel</button>
+ </div>
+ <form id="chatForm" class="chat-form">
+  <label for="question"><strong>Ce te nedumerește?</strong></label>
+  <textarea id="question" maxlength="500" placeholder="De exemplu: nu înțeleg paranteza asta sau de ce 4 nu intră..." required></textarea>
+  <button class="button primary" type="submit">Trimite întrebarea</button>
+  <div class="small" id="chatStatus" role="status">Conversația rămâne în această pagină și nu este salvată.</div>
+ </form>
+</section>
+<section class="panel wide">
+ <h2>Ce urmărim să obținem</h2>
+ <p>Un copil poate întreba în limbajul lui, poate primi o explicație legată de exercițiul din față și poate continua fără să reia tot contextul. Această demonstrație verifică experiența de bază; conectarea unui model AI real va fi o etapă tehnică separată.</p>
+</section>
+</div>
+<div class="footer">AWE Learning · Prototip demonstrativ pentru programa școlară din România</div>
+</main>
+<script>
+(function(){
+ const $=s=>document.querySelector(s);
+ const chat=$('#chat');
+ const add=(who,msg)=>{const b=document.createElement('div');b.className='bubble '+(who==='Tu'?'student':'agent');const label=document.createElement('span');label.className='speaker';label.textContent=who==='Tu'?'Tu':'Companionul AWE';const body=document.createElement('span');body.textContent=msg;b.append(label,body);chat.appendChild(b);chat.scrollTop=chat.scrollHeight;};
+ const ticks=$('#ticks');for(let n=-5;n<=7;n++){const x=30+(n+5)*(460/12);const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('class','tick');line.setAttribute('x1',x);line.setAttribute('x2',x);line.setAttribute('y1','60');line.setAttribute('y2','72');ticks.appendChild(line);const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x);t.setAttribute('y','94');t.setAttribute('text-anchor','middle');t.textContent=n;ticks.appendChild(t);}
+ function respond(q){
+  const s=q.toLocaleLowerCase('ro');
+  if(/parantez|rotund|pătrat|patrat|acolad/.test(s))return 'Parantezele ne spun dacă numărul de la capăt intră în interval. Paranteza pătrată [ de la −2 înseamnă că −2 este inclus. Paranteza rotundă ) de la 4 înseamnă că 4 nu este inclus. Gândește-te așa: la −2 avem voie să ne oprim chiar pe număr; la 4, nu.';
+  if(/minus|−?2|stâng|stanga|stânga/.test(s))return 'Capătul din stânga este −2. Paranteza pătrată arată că îl includem. Asta înseamnă că −2 face parte din interval. De exemplu, −2 este în interval, dar −2,1 nu este.';
+  if(/numărul 4|numarul 4|patru|drept|dreapta|capătul din dreapta/.test(s))return 'La 4 avem paranteză rotundă, deci 4 nu intră în interval. Numerele puțin mai mici decât 4 intră, de exemplu 3,9, dar 4 nu.';
+  if(/aparțin|apartin|aparține|apartine|mulțime|multime/.test(s))return 'Când spunem că un număr „aparține” intervalului, spunem doar că numărul se află în intervalul respectiv. De exemplu, 0 aparține intervalului [−2, 4), fiindcă este între −2 și 4.';
+  if(/desen|ax[ăa]|reprezent|arată|arata|vizual/.test(s))return 'Pe axă, desenăm o linie între −2 și 4. La −2 punem un punct plin, fiindcă îl includem. La 4 punem un cerculeț gol, fiindcă nu îl includem. Linia dintre ele arată toate numerele cuprinse între cele două capete.';
+  if(/exempl|altfel|compar/.test(s))return 'Uite o comparație: [1, 3] îi include și pe 1, și pe 3. Dar (1, 3) nu îi include pe niciunul dintre ei. În exercițiul nostru [−2, 4), îl includem pe −2, dar nu și pe 4.';
+  if(/nu înțeleg|nu inteleg|nu pricep|confuz|greu|nimic|nu ştiu|nu stiu/.test(s))return 'E în regulă. Nu trebuie să descurcăm totul deodată. Hai să luăm un singur lucru: te uiți la capătul din stânga, −2. Paranteza de lângă el este pătrată sau rotundă? Putem porni chiar de aici.';
+  return 'Am înțeles ce întrebi. În această primă demonstrație pot explica detaliile exercițiului despre intervalul [−2, 4): parantezele, capetele, apartenența și reprezentarea pe axă. Nu vreau să inventez un răspuns în afara acestui context. Poți să-mi arăți ce simbol sau ce parte te nedumerește?';
+ }
+ function ask(q){if(!q.trim())return;add('Tu',q.trim());add('Companionul',respond(q));}
+ $('#chatForm').addEventListener('submit',e=>{e.preventDefault();const q=$('#question').value;ask(q);$('#question').value='';$('#question').focus();});
+ document.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.question)));
+ document.querySelectorAll('[data-about]').forEach(b=>b.addEventListener('click',()=>{const side=b.dataset.about;ask(side==='left'?'De ce este inclus capătul −2?':'De ce nu este inclus capătul 4?');}));
+ $('#hintBtn').addEventListener('click',()=>{ask('Am nevoie de un indiciu.');$('#exerciseFeedback').textContent='Indiciu: uită-te la paranteza de lângă 4. Este rotundă. Ce crezi că ne spune?';});
+ $('#checkAnswer').addEventListener('click',()=>{const a=document.querySelector('input[name="answer"]:checked');const f=$('#exerciseFeedback');if(!a){f.textContent='Alege mai întâi „Da” sau „Nu”. Nu e nicio grabă.';return;}if(a.value==='no'){f.className='feedback correct';f.textContent='Da, exact! Numărul 4 nu este inclus, fiindcă intervalul se închide cu paranteză rotundă. Ai observat un detaliu important.';}else{f.className='feedback incorrect';f.textContent='Nu-i nimic, hai să ne uităm la paranteza de lângă 4. Fiind rotundă, ne spune că 4 rămâne în afara intervalului. Încearcă din nou dacă vrei.';}});
+})();
+</script>
+</body></html>

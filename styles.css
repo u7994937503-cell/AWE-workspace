@@ -112,3 +112,30 @@
 
 /* AWE 2.4.0 task board */
 .task-view-switch{display:flex;gap:6px;align-items:center}.task-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px;align-items:start}.task-board-column{min-width:0;background:var(--soft,#f4f3ee);border:1px solid var(--line,#d9ddd5);border-radius:12px;padding:10px}.task-board-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.task-board-count{display:inline-flex;min-width:24px;height:24px;align-items:center;justify-content:center;border-radius:20px;background:#e4e9e2;font-size:.8rem;font-weight:700}.task-board-card{display:flex;flex-direction:column;gap:8px;padding:11px;margin:8px 0;background:var(--panel,#fff);border:1px solid var(--line,#d9ddd5);border-radius:9px;overflow-wrap:anywhere}.task-board-card p{margin:0;font-size:.9rem;white-space:pre-wrap}.task-board-actions{display:flex;flex-wrap:wrap;gap:6px}.task-board-actions .button{font-size:.78rem;padding:6px 9px}@media(max-width:850px){.task-board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.task-board{grid-template-columns:1fr}.task-board-column{padding:9px}}
+
+
+/* AWE 3.0.0 · AI Handoff */
+.ai-handoff-panel{border-color:#d8e1d7}
+.handoff-options{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin:12px 0}
+.handoff-options h3{font:600 14px Arial,sans-serif;color:var(--green);margin:0 0 4px}
+.handoff-sources{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:9px;padding:8px;background:#faf8f2;margin-top:8px}
+.handoff-source-list{display:grid;gap:4px}
+.handoff-source-option{display:flex;align-items:flex-start;gap:9px;padding:7px;border-bottom:1px solid var(--line);font:12px Arial,sans-serif}
+.handoff-source-option:last-child{border-bottom:0}
+.handoff-source-option input,.handoff-toggles input{margin-top:3px;accent-color:var(--green)}
+.handoff-source-option span{display:grid;gap:2px;min-width:0}
+.handoff-source-option strong{font:600 12px Arial,sans-serif;overflow-wrap:anywhere}
+.handoff-source-option small{font:10px Arial,sans-serif;color:var(--muted)}
+.handoff-toggles{display:grid;align-content:start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#faf8f2}
+.handoff-toggles label{display:flex;gap:8px;align-items:flex-start;font:12px/1.45 Arial,sans-serif;color:var(--ink)}
+.handoff-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.handoff-actions .small{flex:1 1 240px}
+.handoff-label{display:block;font:700 11px Arial,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+#handoffPrompt,#handoffResponse{display:block;width:100%;max-width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:#fffefa;color:var(--ink);font:12px/1.5 Arial,sans-serif;resize:vertical;white-space:pre-wrap}
+#handoffPrompt{background:#f8f6f0}
+.ai-response-text{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 Arial,sans-serif;color:var(--ink);padding:12px;border:1px solid var(--line);border-radius:8px;background:#faf8f2}
+.handoff-saved-prompt{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:9px}
+.handoff-saved-prompt summary{cursor:pointer;font:600 12px Arial,sans-serif;color:var(--green)}
+.handoff-saved-prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;font:11px/1.45 Arial,sans-serif}
+.ai-handoff-result h4{font:700 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;margin:12px 0 6px;color:var(--green)}
+@media(max-width:680px){.handoff-options{grid-template-columns:1fr}.handoff-actions .button{flex:1 1 auto}}

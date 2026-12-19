@@ -1,24 +1,29 @@
-# AWE 2.4.0 — Task Board
+# AWE 3.0.0 — AI Handoff
 
-A lightweight, local-first project workspace. This release adds practical task discovery and organization without changing task records or existing workflows.
+A lightweight, local-first project workspace. This release adds a practical bridge between project context in AWE and an AI tool chosen by the user.
 
 ## What's new
-- Switch between the existing filtered task list and a four-column Kanban board: Open, In progress, Blocked and Completed.
-- Board cards show task priority, due date and description, with the existing task status and blocker actions.
-- The list and its search, filters and sorting remain available; switching views does not change saved task data.
-- Search tasks by title and description.
-- Filter by status: Open, In progress, Blocked and Completed.
-- Filter by priority: High, Normal and Low.
-- Filter by due date: Overdue, Due today, Upcoming and No due date.
-- Sort by priority, due date, newest first or oldest first.
-- See how many tasks match the current filters; reset filters in one step.
+- Prepare a structured AI context packet from the selected project's brief and plan.
+- Choose which project documents to include; each document is numbered so an AI response can refer to precise lines.
+- Optionally include manual notes, clearly labelled as context rather than documentary evidence.
+- Optionally include current tasks with status, priority, due date and description.
+- Copy the prompt or download it as a Markdown file for use in any AI tool.
+- Paste an externally generated response back into AWE and save it in Results & provenance.
+- Saved handoffs retain the exact prompt, response, task snapshot, document references and note references.
+- Open referenced documents and notes directly from the saved handoff result.
+
+## Important boundaries
+- AWE does not call an AI model, upload project data, or connect to an external AI service.
+- The user chooses where to paste the context and what response to bring back.
+- AI output is stored as user-supplied external content; AWE does not claim to verify its accuracy.
+- Document evidence and manual-note context remain clearly distinguished.
 
 ## Preserved
 - Same local storage key: `awe-workspace-v054`.
 - Same version-1 JSON workspace schema; no migration or re-import.
 - Existing projects, documents, manual notes, citations, results, evidence mappings, lifecycle histories, tasks and activity remain intact.
-- Existing task creation, editing, statuses, blockers, priorities, due dates and plan-to-task conversion remain available.
-- Filters are temporary interface state; they do not modify saved task records.
+- Existing task management, filters, Kanban board, dashboard, source integrity and local workflow remain available.
+- Handoff prompts and saved responses are stored locally and included in workspace exports.
 
 ## Privacy and hosting
 - All workspace operations run locally in the browser.

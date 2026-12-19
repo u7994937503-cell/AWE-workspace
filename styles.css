@@ -317,3 +317,22 @@
 .task-dependency-field select{width:100%;min-height:90px;border:1px solid var(--line);border-radius:7px;padding:7px;background:#fff;color:var(--ink);font:11px Arial,sans-serif}
 .operations-waiting-note{color:#8a6030!important;font:11px Arial,sans-serif}
 @media(max-width:680px){.intel-ops-grid{grid-template-columns:1fr}.intel-ops-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* AWE 9.0.0 · Workspace Automation */
+.automation-panel{border-color:#d6e0d5}
+.automation-rule-form{display:grid;gap:10px;padding:13px;border:1px solid var(--line);border-radius:9px;background:#faf8f2}
+.automation-rule-form h3{margin:0;color:var(--green);font:600 14px Arial,sans-serif}
+.automation-rule-form>label,.automation-rule-grid label{display:grid;gap:5px;font:11px Arial,sans-serif;color:var(--muted)}
+.automation-rule-form input,.automation-rule-form select,.automation-rule-form textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;background:#fff;padding:9px;color:var(--ink);font:12px Arial,sans-serif}
+.automation-rule-form textarea{resize:vertical}
+.automation-rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.automation-rule-list{display:grid;gap:7px;margin-top:12px}
+.automation-rule-card{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.automation-rule-card>div{display:grid;gap:4px;min-width:0}
+.automation-rule-card strong{font:600 12px Arial,sans-serif;color:var(--green);overflow-wrap:anywhere}
+.automation-rule-card small{font:10px Arial,sans-serif;color:var(--muted)}
+.automation-rule-card p{margin:0;font:11px Arial,sans-serif;overflow-wrap:anywhere}
+.automation-rule-card .button{flex:0 0 auto}
+.automation-privacy{margin:10px 0 0}
+@media(max-width:560px){.automation-rule-grid{grid-template-columns:1fr}.automation-rule-card{align-items:flex-start}}

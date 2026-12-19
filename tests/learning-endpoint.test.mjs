@@ -181,3 +181,10 @@ test("endpoint: răspunsurile nu sunt păstrate în cache", async () => {
   const response = await handle(cerere("Nu înțeleg semnul ăsta."));
   assert.equal(response.headers.get("Cache-Control"), "no-store");
 });
+
+test("endpoint: limitează dimensiunea corpului înainte de parsare", async () => {
+  const handle = creeazaEndpointInvatare(dependente());
+  const response = await handle(cerere("x".repeat(5000)));
+  assert.equal(response.status, 413);
+  assert.equal((await response.json()).stare, "cerere_prea_mare");
+});

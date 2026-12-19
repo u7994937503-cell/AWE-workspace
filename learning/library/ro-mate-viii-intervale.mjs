@@ -44,8 +44,8 @@ export const material = {
       identificator: "capete-incluse-excluse",
       titlu: "Capăt inclus și capăt exclus",
       concepte: ["capăt inclus", "capăt exclus", "paranteză pătrată", "paranteză deschisă"],
-      termeni_cautare: ["paranteză pătrată", "paranteză rotundă", "capăt inclus", "capăt exclus", "punct plin", "punct gol", "de ce nu intră capătul"],
-      explicatie: "Paranteza pătrată indică faptul că valoarea de la acel capăt este inclusă în interval. Paranteza deschisă indică faptul că valoarea de la acel capăt este exclusă. Pe axă, capătul inclus se desenează cu punct plin, iar capătul exclus cu punct gol.",
+      termeni_cautare: ["paranteză pătrată", "paranteză deschisă", "paranteză orientată invers", "capăt inclus", "capăt exclus", "punct plin", "punct gol", "de ce nu intră capătul"],
+      explicatie: "Paranteza pătrată indică faptul că valoarea de la acel capăt este inclusă în interval. Paranteza deschisă, orientată spre exterior în notația românească [a, b[, indică faptul că valoarea de la acel capăt este exclusă. Pe axă, capătul inclus se desenează cu punct plin, iar capătul exclus cu punct gol.",
       intrebare_de_verificare: "În intervalul [1, 4[, numărul 4 este inclus?",
       raspuns_verificare: "Nu. Paranteza deschisă de la 4 arată că 4 este exclus."
     },

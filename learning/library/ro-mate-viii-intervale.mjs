@@ -97,12 +97,12 @@ export const material = {
 
 /** Căutare simplă, deterministă, după concepte și expresii de căutare. */
 export function cautaFragmente(intrebare, limita = 3) {
-  const q = String(intrebare || "").toLocaleLowerCase("ro").trim();
+  const q = String(intrebare || "").toLocaleLowerCase("ro").normalize("NFD").replace(/\\p{Diacritic}/gu, "").trim();
   if (!q) return [];
   const cuvinte = q.split(/[^\\p{L}\\p{N}]+/u).filter(c => c.length > 2);
   const evaluate = material.fragmente.map(fragment => {
     const termeni = [...fragment.concepte, ...fragment.termeni_cautare, fragment.titlu]
-      .join(" ").toLocaleLowerCase("ro");
+      .join(" ").toLocaleLowerCase("ro").normalize("NFD").replace(/\\p{Diacritic}/gu, "");
     const scor = cuvinte.reduce((total, cuvant) => total + (termeni.includes(cuvant) ? 1 : 0), 0);
     return { fragment, scor };
   }).filter(x => x.scor > 0).sort((a, b) => b.scor - a.scor);

@@ -53,7 +53,7 @@ export function construiestePoliticaRaspuns({
         fara_introduceri_de_forma: true,
         fara_reasigurari_repetitive: true,
         fara_psihologizare_automata: true,
-        fara_imitație_forțata_a_limbajului_copilului: true
+        fara_imitatie_fortata_a_limbajului_copilului: true
       },
       adaptare: {
         explica_altfel_daca_elevul_spune_ca_nu_a_inteles: true,
@@ -64,7 +64,7 @@ export function construiestePoliticaRaspuns({
       },
       limite: [
         "nu_ghici_referinte_ambigue",
-        "nu_inventa_informatii_absente_din_surSe",
+        "nu_inventa_informatii_absente_din_surse",
         "nu_prezenta_materialele_neaprobate_ca_materiale_verificate",
         "nu_expune_cheia_de_raspuns_daca_elevul_cere_doar_un_indiciu",
         "recunoaste_cand_contextul_sau_sursa_nu_sunt_suficiente"

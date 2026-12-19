@@ -12,7 +12,7 @@
 <title>AWE — AI Working Environment</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top"><div class="eyebrow">AWE · LOCAL WORKSPACE</div><div class="headrow"><div><h1>AI Working Environment</h1><p>Projects, sources and tasks — kept on this device.</p></div><div class="head-tools"><button id="installBtn" class="button install-button" hidden>Install AWE</button><span class="version">AWE 10.1.0 · Guided Workspace</span></div></div></header>
+<header class="top"><div class="eyebrow">AWE · LOCAL WORKSPACE</div><div class="headrow"><div><h1>AI Working Environment</h1><p>Projects, sources and tasks — kept on this device.</p></div><div class="head-tools"><button id="installBtn" class="button install-button" hidden>Install AWE</button><span class="version">AWE 10.2.0 · Learning Mode</span></div></div></header>
 <main>
 <section class="panel recovery"><details class="section-help"><summary>Need help with this section?</summary><p>Use this area to protect or restore a workspace. Export a JSON backup before moving to another browser or device. Import checks the file before replacing the workspace currently stored in this browser. Do not import a backup unless you intend to replace the current local workspace.</p></details><h2>Workspace recovery</h2><p>Import validates the complete file before replacing the current workspace. Documents and manual notes remain separate; workflow results are generated locally.</p><div class="actions"><label class="button primary" for="importFile">Choose backup JSON</label><input id="importFile" type="file" accept=".json,application/json" hidden><button id="exportBtn" class="button">Export workspace</button></div><div id="status" class="status" role="status" aria-live="polite">Ready. Import a workspace backup if this browser has no saved AWE data.</div></section>
 <section id="guidePanel" class="panel guide-panel" aria-labelledby="guideTitle">
@@ -38,6 +38,7 @@
   <button class="button" type="button" data-guide-go="tasks">Plan tasks</button>
   <button class="button" type="button" data-guide-go="deliverables">Create an output</button>
   <button class="button" type="button" data-guide-go="handoff">Work with an external AI tool</button>
+  <button class="button" type="button" data-guide-go="learning">Learn how to use AWE</button>
 </div>
 <details class="guide-basics">
   <summary>Learn the basic building blocks</summary>
@@ -53,6 +54,13 @@
   <p id="guideStatus" class="small" role="status" aria-live="polite">AWE Guide works locally and offline. It explains the current workspace; it is not a connected AI agent.</p>
   <button id="returnGuideBtn" class="button guide-return" type="button" hidden>Back to the guide</button>
 </div>
+</section>
+<section id="learningModePanel" class="panel learning-panel" aria-labelledby="learningModeTitle">
+  <details class="section-help"><summary>Need help with this section?</summary><p>Learning Mode teaches the current AWE workspace through short, practical lessons. Open the relevant workspace area, complete the activity at your own pace, then mark the lesson complete. Progress is saved locally and included in workspace backups. These lessons use the existing workspace; they do not connect to an AI teacher.</p></details>
+  <div class="sectionhead"><div><p class="guide-kicker">LEARN BY DOING</p><h2 id="learningModeTitle">Learning Mode</h2><p>Build confidence with AWE through small, real actions inside your workspace.</p></div><span class="tag">Local learning path</span></div>
+  <div id="learningProgress" class="learning-progress" role="status" aria-live="polite"></div>
+  <div id="learningLessons" class="learning-lessons"><p class="muted">Loading learning path…</p></div>
+  <p class="small learning-boundary">Learning Mode uses clear instructions and your own actions. It is not a connected AI teacher, and it does not send your work anywhere.</p>
 </section>
 <section class="panel operations-panel guided-advanced"><details class="section-help"><summary>Need help with this section?</summary><p>This is the cross-project work queue. Use it when you want to review or advance tasks across several projects without opening each project separately. Changes made here affect the same tasks shown in their projects.</p></details><div class="sectionhead"><div><h2>Workspace Operations</h2><p>Create and advance work across projects without switching between individual task lists.</p></div><span class="tag">Cross-project actions</span></div><div id="workspaceOperations" class="stack"><p class="muted">Loading workspace operations…</p></div></section>
 <section class="panel automation-panel guided-advanced"><details class="section-help"><summary>Need help with this section?</summary><p>Automation rules are optional and run locally when their stated trigger occurs in the workspace. Review the trigger, project scope and follow-up action before enabling a rule. There is no background service and no cloud automation.</p></details><div class="sectionhead"><div><h2>Workspace Automation</h2><p>Create controlled rules that generate follow-up work when tasks are completed.</p></div><span class="tag">Opt-in local rules</span></div><div id="workspaceAutomations" class="stack"><p class="muted">Loading workspace automations…</p></div></section>

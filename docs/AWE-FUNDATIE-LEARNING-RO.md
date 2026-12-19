@@ -195,3 +195,13 @@ Pentru pilotul din România, documentele active de referință sunt:
 - `docs/learning/pilots/MODUL-PILOT-INTERVALE-NUMERE-REALE.md` — primul modul didactic complet.
 
 Versiunile tehnice anterioare redactate în engleză au fost înlocuite cu note de arhivare în limba română și trimit către documentele active. Ele nu trebuie folosite ca surse curriculare sau didactice pentru pilot.
+
+
+## 16. Contractul API pentru Companionul contextual
+
+A fost redactat contractul tehnic propus pentru comunicarea dintre aplicație și viitorul serviciu server-side:
+- `docs/learning/CONTRACT-API-COMPANION-RO.md` — formatul cererii și răspunsului, transmiterea contextului exercițiului, recuperarea din bibliotecă, proveniența, limitele de siguranță, erorile și etapele de implementare.
+
+Contractul nu reprezintă un API implementat și nu presupune alegerea unui furnizor AI, a unei baze de date sau a unui serviciu plătit. El stabilește o interfață AWE independentă de furnizor, astfel încât PWA să nu comunice direct cu un model și să nu conțină chei secrete.
+
+Regula lingvistică pentru pilot se aplică și datelor descriptive din cereri, răspunsuri și bibliotecă: limba este româna. Numele de câmpuri și identificatorii tehnici pot rămâne stabili pentru compatibilitate, dar valorile educaționale, descrierile și textele prezentate elevului sunt în română.

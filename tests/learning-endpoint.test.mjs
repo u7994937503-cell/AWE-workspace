@@ -247,7 +247,8 @@ test("endpoint: managerul de sesiuni este folosit cu identitatea principalului a
   }), "principal-test");
   const handle = creeazaEndpointInvatare(dependente({
     sessionManager: manager,
-    resolveContext: undefined
+    resolveContext: undefined,
+    canServeLearner: async () => true
   }));
   const response = await handle(cerere("Nu înțeleg semnul ăsta.", {
     headers: { "X-AWE-Session": created.token }

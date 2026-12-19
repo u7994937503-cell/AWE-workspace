@@ -149,10 +149,13 @@ AWE learning content should reflect these principles. A lesson should not be red
 
 The Grade VIII curriculum map is the subject-learning foundation. National Evaluation preparation is a related but separate layer.
 
-Official current exam information:
-https://www.edu.ro/evaluare_nationala_ENVIII
+For the 2027 session (school year 2026–2027), the mathematics exam programme is approved by Order no. 5757/29.09.2026 and published in Monitorul Oficial no. 860 bis on 14.10.2026. AWE has registered it separately here:
 
-Before publishing an exam-preparation path, AWE must separately register and version the current school-year methodology, mathematics exam programme/specification, model subjects and official marking guides where available. Do not infer the current exam scope solely from the general curriculum map.
+- `docs/curriculum/RO-EN-VIII-MATHEMATICS-2027.md`
+- Source copy: https://isjmm.ro/download/evaluare-nationala-cls-8/2027-evaluare-nationala-cls-8/01-legislatie/2026-09-29-5757-omec-programe-evnat08.pdf
+- Official Ministry EN VIII page: https://www.edu.ro/evaluare_nationala_ENVIII
+
+The exam programme covers competencies and content from all grades V–VIII. Do not infer the current exam scope solely from the general Grade VIII curriculum map. Exam-year sources, methodology, calendar, model subjects and marking guides must be separately versioned and refreshed when the Ministry publishes updates.
 
 ## 6. Source and rights record
 

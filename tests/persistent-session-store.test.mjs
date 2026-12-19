@@ -101,9 +101,9 @@ test("stocare persistentă 07 — namespace diferit nu poate decripta înregistr
   const key = await webcrypto.subtle.generateKey(
     { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]
   );
-  const first = creeazaAdaptorPersistentCriptat({ backend, encryptionKey: key, cryptoProvider: webcrypto });
+  const first = creeazaAdaptorPersistentCriptat({ backend, encryptionKey: key, cryptoProvider: webcrypto, now: () => 1_000_000 });
   const second = creeazaAdaptorPersistentCriptat({
-    backend, encryptionKey: key, cryptoProvider: webcrypto, namespace: "another-app"
+    backend, encryptionKey: key, cryptoProvider: webcrypto, namespace: "another-app", now: () => 1_000_000
   });
   await first.write(token, record);
   assert.equal(await second.read(token), null);

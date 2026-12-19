@@ -43,6 +43,7 @@ jobs:
           cp pwa.js public/pwa.js
           cp service-worker.js public/service-worker.js
           cp learning-companion.html public/learning-companion.html
+          cp -R learning public/learning
       - uses: actions/configure-pages@v5
         with:
           enablement: true

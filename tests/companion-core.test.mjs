@@ -243,3 +243,45 @@ test("orchestrare 03 — schimbarea subiectului nu pierde exercițiul și pasul 
   assert.equal(rezultat.stare, "context_recuperat_neaprobat");
   assert.equal(rezultat.context_exercitiu.pas_curent.numar, 2);
 });
+
+
+test("orchestrare 04 — politica pune răspunsul direct înaintea conversației de umplutură", () => {
+  const context = creeazaContextConversatie({
+    exercitiu_activ: {
+      identificator: "ex-01-c",
+      disciplina: "Matematică",
+      clasa: "a VIII-a"
+    },
+    pas_curent: 2,
+    element_selectat: "right-bracket"
+  });
+  const rezultat = pregatesteContextConversatiePentruMesaj({
+    context,
+    intrebare: "Nu înțeleg semnul ăsta."
+  });
+  const politica = rezultat.politica_raspuns;
+  assert.equal(politica.prioritate, "raspunde_direct_la_intrebarea_elevului");
+  assert.equal(politica.lungime_implicita, "scurta");
+  assert.equal(politica.stil.fara_introduceri_de_forma, true);
+  assert.equal(politica.stil.fara_psihologizare_automata, true);
+  assert.equal(politica.adaptare.verificare_intelegere, "selectiva_nu_automata");
+  assert.equal(politica.statut, "contract_de_comportament_pentru_generator_neimplementat");
+  assert.ok(politica.surse_recuperate.some(s => s.identificator === "capete-incluse-excluse"));
+});
+
+test("orchestrare 05 — o referință ambiguă primește doar o clarificare, fără presupuneri", () => {
+  const context = creeazaContextConversatie({
+    exercitiu_activ: {
+      identificator: "ex-01-c",
+      disciplina: "Matematică",
+      clasa: "a VIII-a"
+    }
+  });
+  const rezultat = pregatesteContextConversatiePentruMesaj({
+    context,
+    intrebare: "Nu înțeleg paranteza asta."
+  });
+  assert.equal(rezultat.stare, "clarificare_necesara");
+  assert.equal(rezultat.politica_raspuns.gestionarea_referintei, "cere_clarificarea_inainte_de_a_raspunde");
+  assert.equal(rezultat.politica_raspuns.stil.fara_reasigurari_repetitive, true);
+});

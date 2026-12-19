@@ -144,15 +144,14 @@ export function creeazaEndpointInvatare({
       return json({ stare: "prea_multe_cereri" }, 429, { ...corsHeaders, ...headers });
     }
 
-    let raw;
-    try {
-      raw = await request.text();
-    } catch {
-      return json({ stare: "corp_invalid" }, 400, corsHeaders);
-    }
-    if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) {
+    const contentLength = Number(request.headers.get("Content-Length"));
+    if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
       return json({ stare: "cerere_prea_mare" }, 413, corsHeaders);
     }
+    const corp = await citesteCorpLimitat(request, MAX_BODY_BYTES);
+    if (corp.preaMare) return json({ stare: "cerere_prea_mare" }, 413, corsHeaders);
+    if (corp.text === null) return json({ stare: "corp_invalid" }, 400, corsHeaders);
+    const raw = corp.text;
 
     let body;
     try {

@@ -285,3 +285,63 @@ test("orchestrare 05 — o referință ambiguă primește doar o clarificare, f�
   assert.equal(rezultat.politica_raspuns.gestionarea_referintei, "cere_clarificarea_inainte_de_a_raspunde");
   assert.equal(rezultat.politica_raspuns.stil.fara_reasigurari_repetitive, true);
 });
+
+
+import { construiesteIntrareGenerator } from "../learning/response-input.mjs";
+
+test("intrarea generatorului păstrează separat întrebarea, exercițiul, sursele și politica", () => {
+  const context = creeazaContextConversatie({
+    exercitiu_activ: {
+      identificator: "ex-01-c",
+      disciplina: "Matematică",
+      clasa: "a VIII-a"
+    },
+    pas_curent: 2,
+    element_selectat: "right-bracket"
+  });
+  const rezultatContextual = pregatesteContextConversatiePentruMesaj({
+    context,
+    intrebare: "De ce nu intră numărul 4?"
+  });
+  const rezultat = construiesteIntrareGenerator({
+    intrebare: "De ce nu intră numărul 4?",
+    rezultatContextual
+  });
+  assert.equal(rezultat.stare, "intrare_pregatita_neaprobata");
+  assert.equal(rezultat.intrare.limba, "ro");
+  assert.equal(rezultat.intrare.intrebare_elev, "De ce nu intră numărul 4?");
+  assert.equal(rezultat.intrare.context_invatare.pas_curent.numar, 2);
+  assert.equal(rezultat.intrare.context_invatare.element_selectat.identificator, "right-bracket");
+  assert.ok(rezultat.intrare.surse.some(s => s.identificator === "capete-incluse-excluse"));
+  assert.equal(rezultat.intrare.instructiuni_provenienta.materialele_sunt_aprobate_pentru_elevi, false);
+});
+
+test("intrarea generatorului nu trimite întrebările ambigue spre generare", () => {
+  const context = creeazaContextConversatie({
+    exercitiu_activ: {
+      identificator: "ex-01-c",
+      disciplina: "Matematică",
+      clasa: "a VIII-a"
+    }
+  });
+  const rezultatContextual = pregatesteContextConversatiePentruMesaj({
+    context,
+    intrebare: "Nu înțeleg paranteza asta."
+  });
+  const rezultat = construiesteIntrareGenerator({
+    intrebare: "Nu înțeleg paranteza asta.",
+    rezultatContextual
+  });
+  assert.equal(rezultat.stare, "clarificare_necesara");
+  assert.equal(rezultat.intrare, null);
+  assert.match(rezultat.mesaj_clarificare, /−2.*4/u);
+});
+
+test("intrarea generatorului refuză contextul incomplet", () => {
+  const rezultat = construiesteIntrareGenerator({
+    intrebare: "Explică-mi.",
+    rezultatContextual: { stare: "context_exercitiu_indisponibil" }
+  });
+  assert.equal(rezultat.stare, "context_indisponibil");
+  assert.equal(rezultat.intrare, null);
+});

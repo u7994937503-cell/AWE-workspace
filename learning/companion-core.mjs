@@ -7,6 +7,7 @@
 import { material as lectieIntervale, cautaFragmente } from "./library/ro-mate-viii-intervale.mjs";
 import { recupereazaContextExercitiu as cautaContextExercitiu } from "./exercises/ro-mate-viii-intervale.mjs";
 import { rezumatContextConversatie } from "./conversation-state.mjs";
+import { construiestePoliticaRaspuns } from "./response-policy.mjs";
 
 const LIMBA_ACCEPTATA = "ro";
 const CONTEXTE_CUNOSCUTE = new Set([
@@ -192,7 +193,8 @@ export function pregatesteContextConversatiePentruMesaj({ context, intrebare } =
       referinta,
       context: stare,
       context_exercitiu: null,
-      fragmente: []
+      fragmente: [],
+      politica_raspuns: construiestePoliticaRaspuns({ intrebare: cerere.mesaj, context: stare, referinta, fragmente: [] }).politica
     };
   }
 
@@ -249,6 +251,12 @@ export function pregatesteContextConversatiePentruMesaj({ context, intrebare } =
     referinta,
     context: stare,
     context_exercitiu: contextExercitiu.context,
-    fragmente: fragmente.fragmente
+    fragmente: fragmente.fragmente,
+    politica_raspuns: construiestePoliticaRaspuns({
+      intrebare: cerere.mesaj,
+      context: stare,
+      referinta,
+      fragmente: fragmente.fragmente
+    }).politica
   };
 }

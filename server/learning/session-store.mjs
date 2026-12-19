@@ -71,7 +71,10 @@ export function creeazaManagerSesiuni({
   }
 
   return Object.freeze({
-    async creeaza(context) {
+    async creeaza(context, ownerId) {
+      if (typeof ownerId !== "string" || !ownerId.trim() || ownerId.length > 200) {
+        return { stare: "proprietar_invalid", token: null, expira_la: null };
+      }
       const validare = rezumatContextConversatie(context);
       if (validare.stare !== "context_valid") {
         return { stare: "context_invalid", token: null, expira_la: null };
@@ -90,6 +93,7 @@ export function creeazaManagerSesiuni({
       const expiraLa = now() + ttlMs;
       const inregistrare = {
         versiune: 1,
+        proprietar_id: ownerId,
         context: copiaza(validare.rezumat),
         expira_la: expiraLa
       };
@@ -104,9 +108,12 @@ export function creeazaManagerSesiuni({
       return { stare: "sesiune_creata", token, expira_la: expiraLa };
     },
 
-    async rezolva(token) {
+    async rezolva(token, ownerId) {
       if (typeof token !== "string" || !TOKEN_PATTERN.test(token)) {
         return { stare: "token_invalid", context: null };
+      }
+      if (typeof ownerId !== "string" || !ownerId.trim() || ownerId.length > 200) {
+        return { stare: "proprietar_invalid", context: null };
       }
       let inregistrare;
       try {
@@ -115,7 +122,11 @@ export function creeazaManagerSesiuni({
         return { stare: "stocare_indisponibila", context: null };
       }
       if (!obiect(inregistrare) || inregistrare.versiune !== 1 ||
+          typeof inregistrare.proprietar_id !== "string" ||
           !obiect(inregistrare.context) || !Number.isFinite(inregistrare.expira_la)) {
+        return { stare: "sesiune_necunoscuta", context: null };
+      }
+      if (inregistrare.proprietar_id !== ownerId) {
         return { stare: "sesiune_necunoscuta", context: null };
       }
       if (now() >= inregistrare.expira_la) {
@@ -129,11 +140,18 @@ export function creeazaManagerSesiuni({
       return { stare: "sesiune_activa", context: copiaza(inregistrare.context) };
     },
 
-    async revoca(token) {
+    async revoca(token, ownerId) {
       if (typeof token !== "string" || !TOKEN_PATTERN.test(token)) {
         return { stare: "token_invalid" };
       }
+      if (typeof ownerId !== "string" || !ownerId.trim() || ownerId.length > 200) {
+        return { stare: "proprietar_invalid" };
+      }
       try {
+        const inregistrare = await store.read(token);
+        if (!obiect(inregistrare) || inregistrare.proprietar_id !== ownerId) {
+          return { stare: "sesiune_necunoscuta" };
+        }
         await store.remove(token);
         return { stare: "sesiune_revocata" };
       } catch {

@@ -21,10 +21,15 @@ const exercitii = [{
   enunt: "Fie A = [−2, 4[. Stabilește dacă numărul 4 aparține intervalului A.",
   cerinta: "Verifică apartenența numărului 4 la interval.",
   elemente: {
+    "left-bracket": {
+      rol: "capătul din stânga al intervalului",
+      fragment_asociat: "capete-incluse-excluse",
+      explicatie_contextuala: "Paranteza pătrată de la capătul −2 arată că −2 este inclus în interval."
+    },
     "right-bracket": {
       rol: "capătul din dreapta al intervalului",
       fragment_asociat: "capete-incluse-excluse",
-      explicatie_contextuala: "Privește paranteza deschisă de la capătul 4."
+      explicatie_contextuala: "Paranteza deschisă [ de la capătul 4 arată că 4 este exclus din interval."
     },
     "whole-interval": {
       rol: "întregul interval",
@@ -65,7 +70,7 @@ const exercitii = [{
 }];
 
 function normalizeazaElement(element) {
-  return ["right-bracket", "whole-interval"].includes(element) ? element : null;
+  return ["left-bracket", "right-bracket", "whole-interval"].includes(element) ? element : null;
 }
 
 /**

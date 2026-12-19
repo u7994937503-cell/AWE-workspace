@@ -172,3 +172,74 @@ test("contextul poate recupera separat fiecare pas fără soluția completă", (
     assert.equal(JSON.stringify(rezultat).includes("4 ∉ A"), false);
   }
 });
+
+
+import {
+  creeazaContextConversatie,
+  tranzitieContextConversatie
+} from "../learning/conversation-state.mjs";
+import { pregatesteContextConversatiePentruMesaj } from "../learning/companion-core.mjs";
+
+test("orchestrare 01 — întrebarea despre elementul selectat recuperează pasul și explicația potrivită", () => {
+  const context = creeazaContextConversatie({
+    exercitiu_activ: {
+      identificator: "ex-01-c",
+      disciplina: "Matematică",
+      clasa: "a VIII-a"
+    },
+    pas_curent: 2,
+    element_selectat: "right-bracket"
+  });
+  const rezultat = pregatesteContextConversatiePentruMesaj({
+    context,
+    intrebare: "Nu înțeleg semnul ăsta."
+  });
+  assert.equal(rezultat.stare, "context_recuperat_neaprobat");
+  assert.equal(rezultat.context_exercitiu.pas_curent.numar, 2);
+  assert.equal(rezultat.context_exercitiu.element_selectat.identificator, "right-bracket");
+  assert.ok(rezultat.fragmente.some(f => f.identificator === "capete-incluse-excluse"));
+  assert.equal(JSON.stringify(rezultat).includes("4 ∉ A"), false);
+});
+
+test("orchestrare 02 — referința ambiguă fără selecție cere clarificare", () => {
+  const context = creeazaContextConversatie({
+    exercitiu_activ: {
+      identificator: "ex-01-c",
+      disciplina: "Matematică",
+      clasa: "a VIII-a"
+    },
+    pas_curent: 1
+  });
+  const rezultat = pregatesteContextConversatiePentruMesaj({
+    context,
+    intrebare: "Nu înțeleg paranteza asta."
+  });
+  assert.equal(rezultat.stare, "clarificare_necesara");
+  assert.match(rezultat.clarificare, /−2.*4/u);
+  assert.equal(rezultat.context_exercitiu, null);
+});
+
+test("orchestrare 03 — schimbarea subiectului nu pierde exercițiul și pasul la revenire", () => {
+  const initial = creeazaContextConversatie({
+    exercitiu_activ: {
+      identificator: "ex-01-c",
+      disciplina: "Matematică",
+      clasa: "a VIII-a"
+    },
+    pas_curent: 2
+  });
+  const schimbat = tranzitieContextConversatie(initial, {
+    tip: "schimba_subiectul",
+    identificator: "alt-subiect",
+    titlu: "Alt subiect"
+  });
+  const revenit = tranzitieContextConversatie(schimbat.context, {
+    tip: "revino_la_exercitiu"
+  });
+  const rezultat = pregatesteContextConversatiePentruMesaj({
+    context: revenit.context,
+    intrebare: "De ce este exclus capătul?"
+  });
+  assert.equal(rezultat.stare, "context_recuperat_neaprobat");
+  assert.equal(rezultat.context_exercitiu.pas_curent.numar, 2);
+});

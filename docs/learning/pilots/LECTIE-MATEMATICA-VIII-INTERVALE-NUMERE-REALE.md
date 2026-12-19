@@ -6,6 +6,7 @@
 **Clasa:** a VIII-a  
 **Limba:** română  
 **Programa de referință:** programa școlară pentru Matematică, clasele a V-a–a VIII-a, aprobată prin OMEN nr. 3393/2017  
+**Competențe vizate direct:** 1.1 și 2.1 din programa școlară generală de matematică pentru clasa a VIII-a  
 **Tip de material:** explicație originală AWE  
 **Statut:** proiect didactic; necesită verificare independentă de profesor de matematică  
 **Versiune:** 1.0 · 19.12.2026
@@ -188,7 +189,11 @@ Exemplu:
 
 Simbolul ∪ înseamnă reuniune.
 
-### Atenție: reuniunea nu este întotdeauna un singur interval
+### Extindere — când reuniunea nu este un singur interval
+
+Programa include explicit reprezentarea reuniunii a două intervale cu intersecția nevidă. Cazurile de mai jos extind observația și ajută la înțelegerea reuniunii ca operație asupra mulțimilor; ele sunt marcate ca aprofundare, nu ca cerință de bază a acestei lecții.
+
+Reuniunea nu este întotdeauna un singur interval
 
 Fie:
 

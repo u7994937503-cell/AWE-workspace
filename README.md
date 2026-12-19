@@ -1,20 +1,20 @@
-# AWE 2.0.0 — Project Setup
+# AWE 2.1.0 — Project Workspace
 
-A lightweight, local-first project workspace. This release moves AWE beyond imported demo workspaces by allowing projects and their working briefs to be created and maintained directly in the app.
+A lightweight, local-first project workspace. This release adds a unified project overview that connects the existing brief, plan, sources, evidence, tasks, results and recent activity without duplicating or moving their data.
 
 ## What's new
-- Create a project from the Projects panel without preparing a JSON file.
-- Edit the project name and brief: intended outcome, audience, constraints and success criteria.
-- Add or revise a project plan as one step per line, then convert those steps into tasks using the existing task workflow.
-- Record project creation and detail updates in the activity history.
-- Protect mapped evidence: a brief section with mapped documents cannot be silently changed to a different claim, and a section with an evidence action cannot be cleared while that action remains.
+- A selected-project overview with live brief completeness, task progress, source counts and evidence coverage.
+- Project plan steps shown alongside their matching task status.
+- Recent activity and latest workflow review surfaced in the project overview.
+- Shortcuts jump directly to the brief, sources, results and tasks sections.
+- Convert missing plan steps into tasks directly from the overview; existing matching tasks are preserved.
 
 ## Preserved
 - Same local storage key: `awe-workspace-v054`.
-- Same version-1 JSON workspace schema; all new fields are already part of the existing project shape.
+- Same version-1 JSON workspace schema; no migration or re-import.
 - Existing projects, documents, manual notes, citations, results, evidence mappings, lifecycle histories, tasks and activity remain intact.
-- No reset, deletion, migration or re-import is required.
-- Existing Source Capture, Viewer, Search, References, Source Integrity, Brief Source Linking, Evidence Mapping, Evidence Coverage, Evidence Actions, Evidence Lifecycle, Evidence Traceability, Dashboard and Project Intelligence remain available.
+- Existing editing, source integrity, evidence lifecycle, dashboard and task controls remain in place.
+- The overview is a read-only aggregation except for the explicit plan-to-task conversion action.
 
 ## Privacy and hosting
 - All workspace operations run locally in the browser.

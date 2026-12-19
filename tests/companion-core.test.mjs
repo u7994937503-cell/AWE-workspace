@@ -1,0 +1,68 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  pregatesteCerere,
+  identificaReferinta,
+  recupereazaMateriale,
+  obtineStareaBibliotecii
+} from "../learning/companion-core.mjs";
+
+test("09 — elementul selectat rezolvă referința elevului", () => {
+  const cerere = pregatesteCerere({
+    limba: "ro",
+    mesaj: "Nu înțeleg semnul ăsta.",
+    context: { element_selectat: "right-bracket" }
+  });
+  assert.equal(cerere.stare, "cerere_valida");
+  const referinta = identificaReferinta(cerere.mesaj, cerere.context.element_selectat);
+  assert.equal(referinta.stare, "identificata");
+  assert.match(referinta.explicatie, /capătul 4/u);
+});
+
+test("10 — fără selecție, Companionul cere clarificare în loc să ghicească", () => {
+  const referinta = identificaReferinta("Nu înțeleg paranteza asta.");
+  assert.equal(referinta.stare, "clarificare_necesara");
+  assert.match(referinta.intrebare, /−2.*4/u);
+});
+
+test("11 — contextul selectat se păstrează între întrebări", () => {
+  const prima = pregatesteCerere({
+    limba: "ro",
+    mesaj: "Ce înseamnă semnul?",
+    context: { element_selectat: "left-bracket" }
+  });
+  const aDoua = pregatesteCerere({
+    limba: "ro",
+    mesaj: "Și de ce aici e diferit?"
+  }, prima.context);
+  assert.equal(aDoua.context.element_selectat, "left-bracket");
+  assert.equal(aDoua.context.sursa_contextului, "conversatia_anterioara");
+});
+
+test("12 — limba și metadatele descriptive ale pilotului sunt în română", () => {
+  const cerereEngleza = pregatesteCerere({ limba: "en", mesaj: "Help me." });
+  assert.equal(cerereEngleza.stare, "limba_neacceptata");
+
+  const rezultat = recupereazaMateriale({
+    tara: "România",
+    limba: "ro",
+    disciplina: "Matematică",
+    clasa: "a VIII-a",
+    programa: "OMEN nr. 3393/2017"
+  });
+  assert.equal(rezultat.stare, "material_gasit_neaprobat");
+  assert.equal(rezultat.materiale[0].limba, "ro");
+  assert.equal(rezultat.materiale[0].eligibil_pentru_publicare_elevi, false);
+  assert.ok(obtineStareaBibliotecii()[0].stare_editoriala);
+});
+
+test("materialele din altă clasă sau altă țară nu sunt recuperate", () => {
+  const rezultat = recupereazaMateriale({
+    tara: "România",
+    limba: "ro",
+    disciplina: "Matematică",
+    clasa: "a VII-a"
+  });
+  assert.equal(rezultat.stare, "material_indisponibil");
+  assert.deepEqual(rezultat.materiale, []);
+});

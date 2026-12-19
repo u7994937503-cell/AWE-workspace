@@ -4,11 +4,13 @@ on:
   push:
     paths:
       - "learning/**"
+      - "server/**"
       - "tests/**"
       - ".github/workflows/test.yml"
   pull_request:
     paths:
       - "learning/**"
+      - "server/**"
       - "tests/**"
       - ".github/workflows/test.yml"
   workflow_dispatch:

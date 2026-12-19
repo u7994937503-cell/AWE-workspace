@@ -165,3 +165,20 @@ Nu este ales încă niciun furnizor AI, plan plătit, serviciu extern sau model 
 **Următoarele praguri:** verificarea competențelor și conținuturilor pe clase; completarea unui mic pachet coerent de lecții pentru clasa a VIII-a; verificarea matematică și pedagogică independentă; definirea testelor de recuperare și a regulilor de răspuns; proiectarea serviciului server-side și a protecției datelor; apoi alegerea tehnologiei și integrarea conversației AI.
 
 AWE trebuie să reducă efortul tehnic al elevului, nu să i-l transfere. Elevul întreabă; AWE înțelege, caută, explică și îl ajută să învețe.
+
+
+## 14. Primul modul didactic complet — Intervale de numere reale
+
+Primul modul pilot pentru clasa a VIII-a este organizat în patru materiale distincte:
+- lecția originală în limba română: `docs/learning/pilots/LECTIE-MATEMATICA-VIII-INTERVALE-NUMERE-REALE.md`;
+- fișa de exerciții pentru elev, fără răspunsurile afișate anticipat: `docs/learning/pilots/EXERCITII-ELEV-MATEMATICA-VIII-INTERVALE-REALE.md`;
+- baremul și ghidul de feedback adaptiv, păstrate separat: `docs/learning/pilots/BAREM-SI-FEEDBACK-MATEMATICA-VIII-INTERVALE-REALE.md`;
+- fișa de aliniere curriculară: `docs/learning/pilots/FISA-ALINIERE-CURRICULARA-INTERVALE-REALE.md`.
+
+Modulul vizează direct competențele specifice 1.1 și 2.1 din programa generală de matematică pentru clasa a VIII-a. Competențele 5.1 și 6.1 sunt conexe și vor necesita conținut separat despre inecuații și aplicarea lor în situații concrete.
+
+Exercițiile de aprofundare privind reuniunile cu intersecție vidă sunt etichetate separat, deoarece activitatea de învățare formulată explicit la competența 2.1 menționează reuniunea a două intervale cu intersecția nevidă.
+
+Acest modul rămâne proiect didactic până la revizia independentă de matematică, curriculum, limbă și accesibilitate. Baremul nu trebuie afișat elevului înainte de încercare.
+
+Indexul modulului: `docs/learning/pilots/MODUL-PILOT-INTERVALE-NUMERE-REALE.md`.

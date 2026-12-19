@@ -32,7 +32,7 @@ export function creeazaAdaptorGenerator({ generator = null } = {}) {
         return {
           stare: "clarificare_necesara",
           raspuns: pregatire.mesaj_clarificare,
-          poate_fi_afisat_elevului: false,
+          poate_fi_afisat_elevului: true,
           apel_generator: false
         };
       }

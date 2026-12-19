@@ -139,3 +139,28 @@
 .handoff-saved-prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;font:11px/1.45 Arial,sans-serif}
 .ai-handoff-result h4{font:700 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;margin:12px 0 6px;color:var(--green)}
 @media(max-width:680px){.handoff-options{grid-template-columns:1fr}.handoff-actions .button{flex:1 1 auto}}
+
+/* AWE 4.0.0 · Project Delivery */
+.deliverable-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#f8f6f0;margin:10px 0}
+.deliverable-form{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#faf8f2;margin:12px 0}
+.deliverable-form h3{margin:0;color:var(--green);font:600 14px Arial,sans-serif}
+.deliverable-form label{display:grid;gap:5px;font:12px Arial,sans-serif;color:var(--muted)}
+.deliverable-form input:not([type=checkbox]),.deliverable-form textarea,.deliverable-form select{width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;background:#fff;padding:9px;color:var(--ink);font:13px Arial,sans-serif}
+.deliverable-form textarea{resize:vertical;white-space:pre-wrap}
+.deliverable-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.deliverable-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.deliverable-links fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px;display:grid;gap:6px}
+.deliverable-links legend{font:600 11px Arial,sans-serif;color:var(--green);padding:0 4px}
+.deliverable-link-option{display:flex!important;grid-template-columns:none!important;align-items:flex-start;gap:7px!important;font:11px Arial,sans-serif!important;color:var(--ink)!important}
+.deliverable-link-option input{margin:1px 0 0;accent-color:var(--green)}
+.deliverable-card{border:1px solid var(--line);border-radius:10px;padding:13px;margin:12px 0;background:#fff}
+.deliverable-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.deliverable-card-head h3{margin:0 0 4px;font:600 15px Arial,sans-serif;color:var(--green);overflow-wrap:anywhere}
+.deliverable-preview,.deliverable-version pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;padding:12px;background:#faf8f2;border:1px solid var(--line);border-radius:8px;font:12px/1.55 Arial,sans-serif;color:var(--ink)}
+.deliverable-reference-list{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.deliverable-task-ref{font:11px Arial,sans-serif;color:var(--muted);padding:6px 8px;background:#f2f1eb;border-radius:6px}
+.deliverable-edit,.deliverable-versions{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.deliverable-edit summary,.deliverable-versions summary{cursor:pointer;color:var(--green);font:600 12px Arial,sans-serif}
+.deliverable-version{padding:10px 0;border-bottom:1px solid var(--line)}
+.deliverable-version strong{font:600 12px Arial,sans-serif}
+@media(max-width:620px){.deliverable-form-grid,.deliverable-links{grid-template-columns:1fr}.deliverable-card-head{flex-direction:column}.deliverable-card-head .button{width:100%}}

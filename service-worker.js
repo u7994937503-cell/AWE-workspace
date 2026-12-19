@@ -1,7 +1,10 @@
-const CACHE_NAME = "awe-pwa-1020-shell-v37";
+const CACHE_NAME = "awe-pwa-1020-shell-v38";
 const APP_SHELL = [
   "./index.html",
   "./learning-companion.html",
+  "./learning/companion-core.mjs",
+  "./learning/library/ro-mate-viii-intervale.mjs",
+  "./learning/exercises/ro-mate-viii-intervale.mjs",
   "./styles.css",
   "./app.js",
   "./pwa.js",

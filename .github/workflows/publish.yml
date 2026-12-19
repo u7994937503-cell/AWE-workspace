@@ -24,6 +24,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verifică nucleul Companionului și testele de context
+        run: node --test tests/*.test.mjs
       - name: Assemble and verify AWE package
         run: |
           cat awe-package.part* > awe-package.zip.b64

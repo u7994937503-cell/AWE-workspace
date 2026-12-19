@@ -5,6 +5,7 @@ import {
   identificaReferinta,
   recupereazaMateriale,
   recupereazaFragmente,
+  recupereazaContextExercitiu,
   obtineStareaBibliotecii
 } from "../learning/companion-core.mjs";
 
@@ -94,4 +95,49 @@ test("biblioteca nu returnează fragmente pentru o clasă diferită", () => {
   });
   assert.equal(rezultat.stare, "material_indisponibil");
   assert.deepEqual(rezultat.fragmente, []);
+});
+
+
+test("contextul exercițiului identifică pasul și elementul selectat", () => {
+  const rezultat = recupereazaContextExercitiu({
+    tara: "România",
+    limba: "ro",
+    disciplina: "Matematică",
+    clasa: "a VIII-a",
+    identificator_exercitiu: "ex-01-c",
+    pas_curent: 2,
+    element_selectat: "right-bracket"
+  });
+  assert.equal(rezultat.stare, "context_exercitiu_gasit_neaprobat");
+  assert.equal(rezultat.context.pas_curent.numar, 2);
+  assert.match(rezultat.context.pas_curent.indicatie, /paranteză deschisă/u);
+  assert.equal(rezultat.context.element_selectat.identificator, "right-bracket");
+  assert.equal(rezultat.context.fragment_asociat, "capete-incluse-excluse");
+});
+
+test("contextul de lucru nu expune automat răspunsul complet", () => {
+  const rezultat = recupereazaContextExercitiu({
+    tara: "România",
+    limba: "ro",
+    disciplina: "Matematică",
+    clasa: "a VIII-a",
+    identificator_exercitiu: "ex-01-c",
+    pas_curent: 2
+  });
+  const continut = JSON.stringify(rezultat);
+  assert.equal(continut.includes("4 ∉ A"), false);
+  assert.equal(continut.includes("Numărul 4 este capătul din dreapta al intervalului"), false);
+  assert.equal(rezultat.context.eligibil_pentru_publicare_elevi, false);
+});
+
+test("contextul exercițiului respectă țara, limba și clasa pilotului", () => {
+  const rezultat = recupereazaContextExercitiu({
+    tara: "România",
+    limba: "ro",
+    disciplina: "Matematică",
+    clasa: "a VII-a",
+    identificator_exercitiu: "ex-01-c"
+  });
+  assert.equal(rezultat.stare, "material_indisponibil");
+  assert.equal(rezultat.context, null);
 });

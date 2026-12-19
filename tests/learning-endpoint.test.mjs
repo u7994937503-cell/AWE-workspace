@@ -256,3 +256,19 @@ test("endpoint: managerul de sesiuni este folosit cu identitatea principalului a
   assert.equal(response.status, 200);
   assert.equal((await response.json()).stare, "raspuns_disponibil");
 });
+
+
+test("endpoint: tokenul sesiunii nu este transmis serviciului de rate limit", async () => {
+  let received;
+  const handle = creeazaEndpointInvatare(dependente({
+    rateLimit: async args => {
+      received = args;
+      return { allowed: true };
+    },
+    generator: null,
+    canServeLearner: async () => false
+  }));
+  await handle(cerere("Întrebare"));
+  assert.deepEqual(Object.keys(received), ["principal"]);
+  assert.equal("sessionToken" in received, false);
+});

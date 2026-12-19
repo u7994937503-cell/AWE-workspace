@@ -73,7 +73,7 @@ function cors(origin, allowedOrigins) {
 /**
  * Contractul dependențelor:
  * - authorize(request) -> principal | null (autentificare separată de sesiunea Learning)
- * - rateLimit({ principal, sessionToken }) -> { allowed, retryAfterSeconds? }
+ * - rateLimit({ principal }) -> { allowed, retryAfterSeconds? }
  * - sessionManager.rezolva(token, ownerId) -> sesiune legată de principal; sau
  * - resolveContext({ principal, sessionToken }) -> { context } cu verificare de proprietar
  * - generator.genereaza({ intrebare, rezultatContextual }) -> rezultat adaptor
@@ -136,7 +136,7 @@ export function creeazaEndpointInvatare({
 
     let limit;
     try {
-      limit = await rateLimit({ principal, sessionToken: token });
+      limit = await rateLimit({ principal });
     } catch {
       return json({ stare: "limitare_indisponibila" }, 503, corsHeaders);
     }

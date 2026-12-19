@@ -48,7 +48,7 @@ a) Scrie partea comună a celor două intervale.
 b) Scrie toate valorile acoperite de cel puțin unul dintre intervale.  
 c) Explică în cuvinte diferența dintre cele două rezultate.
 
-### Exercițiul 6
+### Exercițiul 6 — Aprofundare
 Fie C = [0, 2] și D = ]2, 5].
 
 a) Au C și D vreun număr comun?  
@@ -60,7 +60,9 @@ d) Explică de ce reuniunea nu are un gol în punctul 2.
 
 ## Nivelul 3 — Aplic și argumentez
 
-### Exercițiul 7
+Exercițiile 6, 7, 9 și 10 sunt exerciții de aprofundare. Ele extind situațiile uzuale de reuniune/intersecție și nu trebuie confundate cu limita minimă a competenței de bază.
+
+### Exercițiul 7 — Aprofundare
 Fie E = ]−4, 1[ și F = [1, 5].
 
 a) Determină E ∩ F.  
@@ -74,12 +76,12 @@ a) Determină G ∩ H.
 b) Determină G ∪ H.  
 c) Precizează care dintre capetele rezultatului sunt incluse.
 
-### Exercițiul 9
+### Exercițiul 9 — Aprofundare
 Un elev spune: „Reuniunea intervalelor [1, 2] și [4, 6] este [1, 6], fiindcă acesta este intervalul care le cuprinde pe amândouă.”
 
 Este corect raționamentul? Explică ce numere ar fi incluse în mod greșit dacă am scrie [1, 6].
 
-### Exercițiul 10
+### Exercițiul 10 — Aprofundare
 Scrie câte un exemplu de două intervale A și B astfel încât:
 
 a) A ∩ B = ∅, dar reuniunea nu este vidă;  

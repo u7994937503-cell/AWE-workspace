@@ -141,3 +141,34 @@ test("contextul exercițiului respectă țara, limba și clasa pilotului", () =>
   assert.equal(rezultat.stare, "material_indisponibil");
   assert.equal(rezultat.context, null);
 });
+
+
+test("contextul recunoaște și capătul inclus din stânga", () => {
+  const rezultat = recupereazaContextExercitiu({
+    tara: "România",
+    limba: "ro",
+    disciplina: "Matematică",
+    clasa: "a VIII-a",
+    identificator_exercitiu: "ex-01-c",
+    pas_curent: 1,
+    element_selectat: "left-bracket"
+  });
+  assert.equal(rezultat.stare, "context_exercitiu_gasit_neaprobat");
+  assert.equal(rezultat.context.element_selectat.identificator, "left-bracket");
+  assert.match(rezultat.context.element_selectat.explicatie_contextuala, /−2 este inclus/u);
+});
+
+test("contextul poate recupera separat fiecare pas fără soluția completă", () => {
+  for (const pas of [1, 2, 3]) {
+    const rezultat = recupereazaContextExercitiu({
+      tara: "România",
+      limba: "ro",
+      disciplina: "Matematică",
+      clasa: "a VIII-a",
+      identificator_exercitiu: "ex-01-c",
+      pas_curent: pas
+    });
+    assert.equal(rezultat.context.pas_curent.numar, pas);
+    assert.equal(JSON.stringify(rezultat).includes("4 ∉ A"), false);
+  }
+});

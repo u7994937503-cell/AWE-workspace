@@ -17,7 +17,7 @@ const MATERIALE = [{
   disciplina: lectieIntervale.disciplina,
   clasa: lectieIntervale.clasa,
   limba: lectieIntervale.limba,
-  programa: lectieIntervale.programa.act_aprobare,
+  programa: "OMEN nr. 3393/2017",
   concepte: [...new Set(lectieIntervale.fragmente.flatMap(f => f.concepte))],
   stare_editoriala: lectieIntervale.stare_editoriala,
   eligibil_pentru_publicare_elevi: lectieIntervale.eligibil_pentru_publicare_elevi
